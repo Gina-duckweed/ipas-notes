@@ -185,6 +185,7 @@ const SUBJ=[
   ch:[["3","機器學習基礎數學","機率統計、線性代數與數值優化。","sigma"],["4","機器學習與深度學習","學習典範、主流演算法與 CNN／RNN／Transformer。","tree"],["5","機器學習建模與參數調校","特徵工程、模型選擇與超參數調校。","mill"],["6","機器學習治理","隱私合規、匿名化、偏見與公平性。","castle"]]}
 ];
 const EXTRA=[["exam-115-2-s1","考古題","115-2 科目一試題詳解","人工智慧技術應用與規劃：115 年第二次公告試題 50 題，逐題正解、誘答分析與考點"],["exam-115-2-s2","考古題","115-2 科目二試題詳解","大數據處理分析與應用：115 年第二次公告試題 50 題（含 12 題程式題），計算與程式皆已驗算"],["exam-115-2-s3","考古題","115-2 科目三試題詳解","機器學習技術與應用：115 年第二次公告試題 50 題（含 11 題程式題），計算與程式皆已驗算"],["warehouse-erp-exam","測驗","ERP × 智慧倉儲 × 配送 50 題","ERP 導入、庫存公式、智慧倉儲作業、VRP 與配送成本的重點整理與長文模擬考"],["ml-toolbox","工具","ML 工具箱：Statsmodels／sklearn／Keras／PyTorch","四套 Python 工具的定位、三個案例程式碼、8 個實作陷阱與 30 題情境題"],["ai-engineer-quiz","測驗","AI 工程師課程 30 題情境考題","依影片六大模組設計的長文情境單選題，附詳解"],["mcp-case","案例","MCP 實作案例","訂單系統 MCP Server：Tools、Resources、Prompts 與 JSON-RPC 逐行解說"],["ai-engineer-course","影片","AI 工程師完整課程筆記","Agent、MCP、RAG、LoRA、GPU、LLMOps 與紅隊：模型之外要打造什麼"],["rag","專題","RAG 設計與 Python 實作","切塊、混合檢索、Reranker、評估指標與可執行範例"],["data-syntax","專題","SQL・Pandas・繪圖語法","SQL、Pandas、Matplotlib、Seaborn 語法對照與應用範例"],["titanic","專案","鐵達尼號 Python 專案","EDA、特徵工程、建模評估與 SQL 驗證完整流程"],["agent-ai","專題","Agent AI 知識與考點","MCP、A2A、ReAct、多代理、安全治理與歷屆考點"],["weak-spots","衝刺","iPAS 弱項衝刺筆記","依答對率鎖定最值得補強的主題"],["ml-cards-15-21","學習卡","ML 學習卡 Cards 15–21","過擬合／欠擬合等核心概念"],["svm","學習卡","SVM 支援向量機","最大間隔、核函數與白話理解"],["iris-logistic","實作","Iris 羅吉斯迴歸分析","資料載入到評估的完整流程與圖表"],["python-exercises","練習題","Python 大數據與機器學習應用題","分主題練習，附完整程式碼"],["python-handbook","速查","Python 語法手冊","依主題分類的語法與範例，可搜尋"]];
+const EXAMS=["exam-115-2-s1","exam-115-2-s2","exam-115-2-s3","warehouse-erp-exam"];
 const SPECIAL=[
  {id:"quiz",no:"燈塔",name:"考古題線上練習",top:"#AEDD93",side:"#77B05F",icon:"light",pill:"題庫"},
  {id:"slides",no:"劇場",name:"動畫簡報",top:"#FFC4B2",side:"#E08F78",icon:"tent",pill:"簡報"},
@@ -280,9 +281,9 @@ function open(k){
     ${act(`${s.id}-ch${n}-terms.html`,"t","名詞解釋 30 詞","翻卡記憶關鍵名詞",0,`${k}|t`)}
     ${act(`../slides/ipas-slides/${s.id}-ch${n}.html`,"p","▶ 動畫簡報","一步一步看懂概念",0,`${k}|p`)}</div>
     <div class="nav"><button data-go="${idx-1}" ${idx?"":"disabled"}>← ${idx?ALL[idx-1].s.no+" CH"+ALL[idx-1].n:""}</button><button data-go="${idx+1}" ${idx<ALL.length-1?"":"disabled"}>${idx<ALL.length-1?ALL[idx+1].s.no+" CH"+ALL[idx+1].n:""} →</button></div>`;}
-  else if(k==="quiz"){panel.style.setProperty("--c","var(--sp)");h=`<div class="eb">燈塔 · 題庫</div><h2>考古題線上練習</h2><p>114、115 年公告試題 300 題，加上模擬試題 300 題與情境應用題 180 題，共 780 題。點選答案立即對答，附解析，錯題可再複習。</p><div class="acts">${act("../quiz/","go","進入題庫","依梯次、科目、模式篩選")}</div>`}
+  else if(k==="quiz"){panel.style.setProperty("--c","var(--sp)");h=`<div class="eb">燈塔 · 題庫</div><h2>考古題線上練習</h2><p>114 年第二次、115 年第一次與第二次公告試題 450 題，加上模擬試題 300 題、情境應用題 180 題與預測模擬卷 150 題，共 1,080 題。點選答案立即對答，附解析，錯題可再複習。</p><div class="acts">${act("../quiz/","go","進入題庫","依梯次、科目、模式篩選")}</div><div class="acts" style="margin-top:12px">${EXTRA.filter(e=>EXAMS.includes(e[0])).map(([f,k2,t,d])=>act(f+".html","go",t,`${k2}・${d}`)).join("")}</div>`}
   else if(k==="slides"){panel.style.setProperty("--c","var(--sp)");h=`<div class="eb">劇場 · 動畫簡報</div><h2>動畫簡報</h2><p>每章 30 個名詞，用動畫一步一步拆解。</p><div class="acts">${act("../slides/ipas-slides/","go","前往動畫簡報頁","11 章全部列表")}</div><div class="acts" style="margin-top:12px">${SUBJ.map(s=>`<div class="row" style="--c:var(${s.cv})"><div class="nm"><b>${s.no}</b>${s.name}</div><div class="lk">${s.ch.map(([n])=>`<a href="../slides/ipas-slides/${s.id}-ch${n}.html" data-mk="${s.id}-${n}|p">CH${n}</a>`).join("")}</div></div>`).join("")}</div>`}
-  else{panel.style.setProperty("--c","#2F7FB0");h=`<div class="eb">練功坊</div><h2>專題學習卡與練習</h2><p>演算法學習卡、實作分析與 Python 練習。</p><div class="acts">${EXTRA.map(([f,k2,t,d])=>act(f+".html","go",t,`${k2}・${d}`)).join("")}</div>`}
+  else{panel.style.setProperty("--c","#2F7FB0");h=`<div class="eb">練功坊</div><h2>專題學習卡與練習</h2><p>演算法學習卡、實作分析與 Python 練習。</p><div class="acts">${EXTRA.filter(e=>!EXAMS.includes(e[0])).map(([f,k2,t,d])=>act(f+".html","go",t,`${k2}・${d}`)).join("")}</div>`}
   panel.innerHTML=`<button class="x" aria-label="關閉">×</button>`+h;panel.classList.add("open");
   panel.querySelector(".x").onclick=close;panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>open(ALL[+b.dataset.go].k));
 }
@@ -297,7 +298,7 @@ function refresh(){
 /* ===== list drawer ===== */
 const drawer=document.getElementById("drawer"),dbody=document.getElementById("dbody");
 dbody.innerHTML=SUBJ.map(s=>`<section class="grp" style="--c:var(${s.cv})"><h3>${s.no}　${s.name}</h3>${s.ch.map(([n,t,d])=>`<div class="row" data-s="${s.no} ${s.name} CH${n} ${t} ${d}"><div class="nm"><b>CH${n}</b>${t}</div><div class="lk"><a href="${s.id}-ch${n}-notes.html" data-mk="${s.id}-${n}|n">重點筆記</a><a href="${s.id}-ch${n}-terms.html" data-mk="${s.id}-${n}|t">名詞解釋</a><a href="../slides/ipas-slides/${s.id}-ch${n}.html" data-mk="${s.id}-${n}|p">▶ 動畫簡報</a></div></div>`).join("")}</section>`).join("")
- +`<section class="grp" style="--c:var(--sp)"><h3>練功坊與題庫</h3>${EXTRA.map(([f,k,t,d])=>`<div class="row" data-s="${k} ${t} ${d}"><div class="nm">${t}</div><div class="lk"><a href="${f}.html">${k}・開啟</a></div></div>`).join("")}<div class="row" data-s="考古題 題庫 模擬 情境 練習"><div class="nm">考古題線上練習（780 題）</div><div class="lk"><a href="../quiz/">開啟題庫</a></div></div><div class="row" data-s="動畫簡報 slides"><div class="nm">動畫簡報總覽</div><div class="lk"><a href="../slides/ipas-slides/">開啟</a></div></div></section>
+ +`<section class="grp" style="--c:var(--sp)"><h3>練功坊與題庫</h3>${EXTRA.map(([f,k,t,d])=>`<div class="row" data-s="${k} ${t} ${d}"><div class="nm">${t}</div><div class="lk"><a href="${f}.html">${k}・開啟</a></div></div>`).join("")}<div class="row" data-s="考古題 題庫 模擬 情境 練習"><div class="nm">考古題線上練習（1,080 題）</div><div class="lk"><a href="../quiz/">開啟題庫</a></div></div><div class="row" data-s="動畫簡報 slides"><div class="nm">動畫簡報總覽</div><div class="lk"><a href="../slides/ipas-slides/">開啟</a></div></div></section>
  <p class="none" id="none" hidden>找不到符合的章節。</p><button class="reset" id="reset">重設探索進度</button>`;
 const showD=o=>{drawer.classList.toggle("open",o);scrim.classList.toggle("on",o);if(o)setTimeout(()=>document.getElementById("q").focus(),300)};
 document.getElementById("bList").onclick=()=>showD(true);document.getElementById("dx").onclick=()=>showD(false);scrim.onclick=()=>showD(false);
@@ -309,7 +310,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!tour.hidden)end
 /* ===== tour ===== */
 const STEPS=[["HELLO, 學習者 / 01","每一塊地都是一個章節","三座主島分別是三個考科。點一塊地，就能打開那一章的重點筆記、名詞解釋與動畫簡報。"],
  ["PROGRESS / 02","讀過就會點亮星星","打開過的內容會在地塊上點亮一顆星，三顆星全亮就插上小旗子。進度只存在這台裝置的瀏覽器。"],
- ["MORE / 03","燈塔、劇場與練功坊","燈塔是 780 題線上題庫，劇場是動畫簡報，練功坊收著學習卡與 Python 練習。右上角「清單」可以搜尋章節。"]];
+ ["MORE / 03","燈塔、劇場與練功坊","燈塔是 1,080 題線上題庫，劇場是動畫簡報，練功坊收著學習卡與 Python 練習。右上角「清單」可以搜尋章節。"]];
 const tour=document.getElementById("tour");let ts=0;
 function showStep(){const [e,t,p]=STEPS[ts];te.textContent=e;tt.textContent=t;tp.textContent=p;td.innerHTML=STEPS.map((_,i)=>`<i class="${i===ts?"on":""}"></i>`).join("");tnext.textContent=ts===STEPS.length-1?"開始探索 →":"下一步 →"}
 function startTour(){ts=0;showStep();tour.hidden=false;tnext.focus()}
