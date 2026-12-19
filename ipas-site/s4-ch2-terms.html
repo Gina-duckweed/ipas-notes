@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資策會 層面2｜工作流程與任務設計 名詞解釋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --C:#0E7C7B;--Clt:#E0F4F3;--Cdk:#0A5958;
+  --A:#D4920A;--Alt:#FFF8E1;--R:#C0392B;--Rlt:#FDECEA;--G:#3A9A6E;--Glt:#E6F5EC;
+  --bg:#F3FAF9;--s:#FFFFFF;--s2:#E8F5F4;--b:#B8E0DD;--card:#FFFFFF;
+  --t:#0B2E2D;--t2:#1F4A48;--t3:#4A7472;
+  --font:'Nunito','Noto Sans TC',sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#08201F;--s:#0D2C2B;--s2:#123837;--b:#1F5452;--card:#0D2C2B;
+  --t:#D3F0EE;--t2:#A6D3D0;--t3:#7AAFAB;--Clt:#123837;--Cdk:#7FD6D3;--Alt:#2A2000;--Rlt:#2A1010;--Glt:#10291C;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--font);min-height:100vh}
+.hero{background:linear-gradient(135deg,#0A5958 0%,#0E7C7B 60%,#2FA6A0 100%);padding:34px 40px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-sub{font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;color:#fff;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chips a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.chips a.on{background:#fff;color:#0A5958}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.wrap>*{min-width:0}
+.src{background:var(--s);border:1.5px dashed var(--b);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:11.5px;color:var(--t2);line-height:1.7}
+.src h3{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:6px}
+.src span{display:inline-block;background:var(--s2);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0}
+.src em{font-style:normal;color:var(--t3)}
+.sdiv{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.sdiv-label{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1px;white-space:nowrap}
+.sdiv-line{flex:1;height:1.5px;background:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1.5px solid var(--b);border-left:4px solid var(--C);min-width:0}
+.ctop{padding:9px 10px 7px;background:var(--Clt)}
+.ctop .en{font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--Cdk);opacity:.85;overflow-wrap:anywhere}
+.ctop .zh{font-size:14.5px;font-weight:900;color:var(--Cdk);line-height:1.25;margin:2px 0}
+.ctop .abbr{display:inline-block;background:var(--C);color:#fff;font-size:8.5px;font-weight:800;padding:1px 7px;border-radius:10px;margin-top:2px}
+.cdef{padding:7px 10px;font-size:11.5px;line-height:1.6;border-top:1px dashed var(--b);flex:1;color:var(--t2)}
+.cscene{margin:0 10px 6px;background:var(--s2);border-radius:7px;padding:5px 8px;font-size:11px;color:var(--t2)}
+.cscene b{font-size:9px;font-weight:800;letter-spacing:.8px;display:block;margin-bottom:2px;color:var(--C)}
+.cexam{margin:0 10px 10px;border-radius:7px;padding:5px 8px;font-size:11px;color:var(--t2);border:1.5px solid var(--A);background:var(--Alt)}
+.cexam b{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--A);display:block;margin-bottom:2px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding:26px 20px 20px}.hero-title{font-size:24px}.wrap{padding:22px 14px 80px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sub">資策會 AI 人機協作架構師・層面 2・名詞解釋</div>
+  <div class="hero-title">工作流程與任務設計 — 20 個核心名詞</div>
+  <div class="hero-desc">每張卡片包含定義、應用場景與考試提示。</div>
+  <div class="hero-badge">配分 20%　｜　Workflow &amp; Task Design</div>
+  <div class="chips"><a href="s4-ch2-notes.html">重點筆記</a><a href="s4-ch2-terms.html" class=on>名詞解釋</a><a href="s4-ch2-cases.html">案例分析</a><a href="../slides/ipas-slides/s4-ch2.html">▶ 動畫簡報</a><a href="ai-hca-architect.html">考試總覽</a></div>
+</div>
+
+<div class="wrap">
+<div class="sdiv"><div class="sdiv-label">2.1 問題定義與流程盤點</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">BPM Lifecycle</div><div class="zh">BPM 生命週期</div><div class=abbr>BPM</div></div><div class="cdef">流程識別、發現、分析、再設計、實施、監控六個階段的循環（Dumas 等，2018）。</div><div class="cscene"><b>🔍 應用場景</b>規劃一項流程改善專案的工作順序。</div><div class="cexam"><b>⚡ 考試提示</b>流程識別（要改善什麼）一定在選擇解法之前。</div></div>
+<div class="card"><div class="ctop"><div class="en">Process Identification</div><div class="zh">流程識別</div></div><div class="cdef">界定要管理的流程、其範圍與要改善的績效指標。</div><div class="cscene"><b>🔍 應用場景</b>決定先改善「報價」還是「出貨」流程。</div><div class="cexam"><b>⚡ 考試提示</b>沒有指標就無法判斷改善是否有效。</div></div>
+<div class="card"><div class="ctop"><div class="en">Process Discovery</div><div class="zh">流程發現</div></div><div class="cdef">蒐集資訊，建立流程「現況」模型（as-is）。</div><div class="cscene"><b>🔍 應用場景</b>訪談客服人員並觀察實際作業。</div><div class="cexam"><b>⚡ 考試提示</b>證據式、訪談式、工作坊式三類方法可互補。</div></div>
+<div class="card"><div class="ctop"><div class="en">Process Mining</div><div class="zh">流程探勘</div></div><div class="cdef">從資訊系統的事件紀錄（event log）自動還原實際流程。</div><div class="cscene"><b>🔍 應用場景</b>從 ERP 紀錄找出訂單實際走過的路徑。</div><div class="cexam"><b>⚡ 考試提示</b>能看到 SOP 沒寫出的分支與繞道。</div></div>
+<div class="card"><div class="ctop"><div class="en">As-is vs To-be</div><div class="zh">現況與目標流程</div></div><div class="cdef">現況模型描述目前怎麼做；目標模型描述再設計後要怎麼做。</div><div class="cscene"><b>🔍 應用場景</b>比較導入 AI 前後的流程圖。</div><div class="cexam"><b>⚡ 考試提示</b>沒有可信的現況模型，就無法評估再設計的效果。</div></div>
+<div class="card"><div class="ctop"><div class="en">Stakeholder Outcome</div><div class="zh">利害關係人結果</div></div><div class="cdef">不同角色關心的結果可能不同，例如速度、品質、成本、合規。</div><div class="cscene"><b>🔍 應用場景</b>業務重視速度，法務重視合規。</div><div class="cexam"><b>⚡ 考試提示</b>定義流程邊界時要先對齊各方關心的結果。</div></div>
+</div>
+<div class="sdiv"><div class="sdiv-label">2.2 任務拆解與流程分析</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">Value-Added Analysis</div><div class="zh">加值分析</div><div class=abbr>VA/BVA/NVA</div></div><div class="cdef">把步驟分成顧客加值、業務加值與無加值三類。</div><div class="cscene"><b>🔍 應用場景</b>發現「列印後再掃描」屬於無加值步驟。</div><div class="cexam"><b>⚡ 考試提示</b>NVA 優先刪除；BVA（如法規要求）盡量簡化。</div></div>
+<div class="card"><div class="ctop"><div class="en">Cycle Time Efficiency</div><div class="zh">週期時間效率</div><div class=abbr>CTE</div></div><div class="cdef">理論處理時間除以實際週期時間的比例。</div><div class="cscene"><b>🔍 應用場景</b>9 天的流程實際作業只有 6 小時。</div><div class="cexam"><b>⚡ 考試提示</b>比例低代表瓶頸在等待與重工，不在作業速度。</div></div>
+<div class="card"><div class="ctop"><div class="en">Rework Loop</div><div class="zh">重工迴圈</div></div><div class="cdef">因資訊不足或錯誤，案件被退回前一步重做。</div><div class="cscene"><b>🔍 應用場景</b>核保時才發現缺件，退回業務補件。</div><div class="cexam"><b>⚡ 考試提示</b>把後段需要的資訊提前到前段取得，可直接切斷迴圈。</div></div>
+<div class="card"><div class="ctop"><div class="en">Task Uncertainty</div><div class="zh">任務不確定性</div></div><div class="cdef">工作內容難以預測、例外多的程度（Van de Ven 等，1976）。</div><div class="cscene"><b>🔍 應用場景</b>每件故障診斷都不同。</div><div class="cexam"><b>⚡ 考試提示</b>不確定性高的工作需要判斷支援與人際協調。</div></div>
+<div class="card"><div class="ctop"><div class="en">Task Interdependence</div><div class="zh">任務相互依賴</div></div><div class="cdef">工作單位之間需要彼此產出才能完成的程度，分匯集、序列、互惠、團隊四級。</div><div class="cscene"><b>🔍 應用場景</b>訂單變更需要業務、生管、採購反覆交換資料。</div><div class="cexam"><b>⚡ 考試提示</b>依賴越高，協調成本越高，需要資訊共享機制。</div></div>
+<div class="card"><div class="ctop"><div class="en">Coordination Modes</div><div class="zh">協調模式</div></div><div class="cdef">非人際（規則、計畫）、人際（垂直、水平溝通）、群體（會議）三種協調方式。</div><div class="cscene"><b>🔍 應用場景</b>例行工作用表單，複雜專案開會。</div><div class="cexam"><b>⚡ 考試提示</b>樣題第 7 題：不確定性與依賴要分開判斷再選協調方式。</div></div>
+<div class="card"><div class="ctop"><div class="en">Parallelization</div><div class="zh">平行化</div></div><div class="cdef">讓原本序列進行的步驟同時進行，以縮短週期時間。</div><div class="cscene"><b>🔍 應用場景</b>採購與品檢同時審核。</div><div class="cexam"><b>⚡ 考試提示</b>平行化可能增加重工與品質確認成本，要先估算。</div></div>
+</div>
+<div class="sdiv"><div class="sdiv-label">2.3 AI 適用性與工作流程再造</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">Sociotechnical System</div><div class="zh">社會技術系統</div><div class=abbr>STS</div></div><div class="cdef">把組織視為技術系統與社會（人）系統的組合，兩者要一起設計。</div><div class="cscene"><b>🔍 應用場景</b>導入 AI 時同時調整角色、技能與溝通方式。</div><div class="cexam"><b>⚡ 考試提示</b>核心原則是聯合最佳化。</div></div>
+<div class="card"><div class="ctop"><div class="en">Joint Optimization</div><div class="zh">聯合最佳化</div></div><div class="cdef">同時讓技術與人的系統達到最佳，而非只最佳化技術（Parker 與 Grote，2022）。</div><div class="cscene"><b>🔍 應用場景</b>自動化程度與員工自主性一起設計。</div><div class="cexam"><b>⚡ 考試提示</b>只追求技術效率，常造成工作品質下降。</div></div>
+<div class="card"><div class="ctop"><div class="en">Work Design</div><div class="zh">工作設計</div></div><div class="cdef">工作內容、任務、關係與責任的安排方式，影響自主性、技能運用、負荷與幸福感。</div><div class="cscene"><b>🔍 應用場景</b>AI 接手例行工作後，重新安排員工的職責。</div><div class="cexam"><b>⚡ 考試提示</b>Parker 與 Grote 主張技術效果取決於工作設計選擇。</div></div>
+<div class="card"><div class="ctop"><div class="en">SMART Work Design</div><div class="zh">SMART 工作設計</div><div class=abbr>SMART</div></div><div class="cdef">有挑戰、能掌握、有自主、有連結、負荷可承受五個面向（Parker 等）。</div><div class="cscene"><b>🔍 應用場景</b>檢查導入 AI 後的工作是否變得單調或過載。</div><div class="cexam"><b>⚡ 考試提示</b>用來檢查人機分工後的工作品質。</div></div>
+<div class="card"><div class="ctop"><div class="en">Process Redesign</div><div class="zh">流程再設計</div></div><div class="cdef">依分析結果改變流程結構，例如刪除步驟、合併交接、改變授權。</div><div class="cscene"><b>🔍 應用場景</b>金額門檻內免簽核。</div><div class="cexam"><b>⚡ 考試提示</b>先再設計流程，再決定 AI 放在哪裡。</div></div>
+<div class="card"><div class="ctop"><div class="en">Organizing Capability</div><div class="zh">組織能力（AI 觀點）</div></div><div class="cdef">Stelmaszak 等（2026）：AI 是由人與演算法關係中產生的組織能力，具連結性、共依性與湧現性。</div><div class="cscene"><b>🔍 應用場景</b>多個 AI 與多位人員接續完成工單處理。</div><div class="cexam"><b>⚡ 考試提示</b>樣題第 11 題：要看整體工作系統，不只看單一工具。</div></div>
+<div class="card"><div class="ctop"><div class="en">AI Fit Assessment</div><div class="zh">AI 適用性評估</div></div><div class="cdef">依任務量、規則明確度、可驗證性與錯誤後果判斷是否適合交給 AI。</div><div class="cscene"><b>🔍 應用場景</b>從五個候選任務中挑出先導入的兩項。</div><div class="cexam"><b>⚡ 考試提示</b>量大、規則明確、可驗證、後果可承受的任務最適合先導入。</div></div>
+</div>
+<div class="src"><h3>📚 資料來源與閱讀範圍</h3><span>Dumas 等（2018） <em>（教科書，依目錄與公開簡介）</em></span><span>Van de Ven 等（1976） <em>（僅書目與二手整理）</em></span><span>Parker 與 Grote（2022） <em>（摘要與作者存檔版）</em></span><span>Parker 等編（2025） <em>（專書，依公開簡介）</em></span><span>Stelmaszak 等（2026） <em>（摘要與作者說明（開放取用））</em></span><div style="margin-top:6px">標示「僅摘要」或「依公開簡介」的資料，內容依摘要與公開說明整理，未讀到全文細節；數字以原始文獻為準。</div></div>
+</div>
+<a href="./" class="ipas-back" aria-label="回到目錄">☰ 目錄</a><style>.ipas-back{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:700 13px/1 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:#1F3A5F;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ipas-back:hover{background:#2C5282}.ipas-back:focus-visible{outline:3px solid #F6AD55;outline-offset:2px}</style>
+</body>
+</html>

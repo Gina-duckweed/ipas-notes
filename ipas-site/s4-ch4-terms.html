@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資策會 層面4｜AI 導入與成效評估 名詞解釋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --C:#0E7C7B;--Clt:#E0F4F3;--Cdk:#0A5958;
+  --A:#D4920A;--Alt:#FFF8E1;--R:#C0392B;--Rlt:#FDECEA;--G:#3A9A6E;--Glt:#E6F5EC;
+  --bg:#F3FAF9;--s:#FFFFFF;--s2:#E8F5F4;--b:#B8E0DD;--card:#FFFFFF;
+  --t:#0B2E2D;--t2:#1F4A48;--t3:#4A7472;
+  --font:'Nunito','Noto Sans TC',sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#08201F;--s:#0D2C2B;--s2:#123837;--b:#1F5452;--card:#0D2C2B;
+  --t:#D3F0EE;--t2:#A6D3D0;--t3:#7AAFAB;--Clt:#123837;--Cdk:#7FD6D3;--Alt:#2A2000;--Rlt:#2A1010;--Glt:#10291C;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--font);min-height:100vh}
+.hero{background:linear-gradient(135deg,#0A5958 0%,#0E7C7B 60%,#2FA6A0 100%);padding:34px 40px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-sub{font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;color:#fff;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chips a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.chips a.on{background:#fff;color:#0A5958}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.wrap>*{min-width:0}
+.src{background:var(--s);border:1.5px dashed var(--b);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:11.5px;color:var(--t2);line-height:1.7}
+.src h3{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:6px}
+.src span{display:inline-block;background:var(--s2);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0}
+.src em{font-style:normal;color:var(--t3)}
+.sdiv{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.sdiv-label{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1px;white-space:nowrap}
+.sdiv-line{flex:1;height:1.5px;background:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1.5px solid var(--b);border-left:4px solid var(--C);min-width:0}
+.ctop{padding:9px 10px 7px;background:var(--Clt)}
+.ctop .en{font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--Cdk);opacity:.85;overflow-wrap:anywhere}
+.ctop .zh{font-size:14.5px;font-weight:900;color:var(--Cdk);line-height:1.25;margin:2px 0}
+.ctop .abbr{display:inline-block;background:var(--C);color:#fff;font-size:8.5px;font-weight:800;padding:1px 7px;border-radius:10px;margin-top:2px}
+.cdef{padding:7px 10px;font-size:11.5px;line-height:1.6;border-top:1px dashed var(--b);flex:1;color:var(--t2)}
+.cscene{margin:0 10px 6px;background:var(--s2);border-radius:7px;padding:5px 8px;font-size:11px;color:var(--t2)}
+.cscene b{font-size:9px;font-weight:800;letter-spacing:.8px;display:block;margin-bottom:2px;color:var(--C)}
+.cexam{margin:0 10px 10px;border-radius:7px;padding:5px 8px;font-size:11px;color:var(--t2);border:1.5px solid var(--A);background:var(--Alt)}
+.cexam b{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--A);display:block;margin-bottom:2px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding:26px 20px 20px}.hero-title{font-size:24px}.wrap{padding:22px 14px 80px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sub">資策會 AI 人機協作架構師・層面 4・名詞解釋</div>
+  <div class="hero-title">AI 導入與成效評估 — 20 個核心名詞</div>
+  <div class="hero-desc">每張卡片包含定義、應用場景與考試提示。</div>
+  <div class="hero-badge">配分 20%　｜　AI Implementation &amp; Evaluation</div>
+  <div class="chips"><a href="s4-ch4-notes.html">重點筆記</a><a href="s4-ch4-terms.html" class=on>名詞解釋</a><a href="s4-ch4-cases.html">案例分析</a><a href="../slides/ipas-slides/s4-ch4.html">▶ 動畫簡報</a><a href="ai-hca-architect.html">考試總覽</a></div>
+</div>
+
+<div class="wrap">
+<div class="sdiv"><div class="sdiv-label">4.1 AI 導入規劃與試點設計</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">ISO/IEC 5338</div><div class="zh">AI 系統生命週期流程</div></div><div class="cdef">以 ISO/IEC 15288、12207 為基礎，定義 AI 系統從構想到退役的流程，並新增 AI 特有流程。</div><div class="cscene"><b>🔍 應用場景</b>規劃 AI 專案的階段與交付物。</div><div class="cexam"><b>⚡ 考試提示</b>AI 特有流程：知識取得、AI 資料工程、持續驗證。</div></div>
+<div class="card"><div class="ctop"><div class="en">Pilot</div><div class="zh">試點</div></div><div class="cdef">在有限範圍內先行導入，以驗證效果與風險。</div><div class="cscene"><b>🔍 應用場景</b>先在一個分店導入 AI 排班。</div><div class="cexam"><b>⚡ 考試提示</b>試點前要定義成功指標、比較基準、停止條件與回退方案。</div></div>
+<div class="card"><div class="ctop"><div class="en">Baseline</div><div class="zh">比較基準</div></div><div class="cdef">導入前或未導入組的績效數據，用來判斷改善是否真的來自 AI。</div><div class="cscene"><b>🔍 應用場景</b>比較導入前三個月的平均處理時間。</div><div class="cexam"><b>⚡ 考試提示</b>沒有基準，就無法說明效果。</div></div>
+<div class="card"><div class="ctop"><div class="en">Rollback Plan</div><div class="zh">回退方案</div></div><div class="cdef">系統出問題時回到原流程的步驟與觸發條件。</div><div class="cscene"><b>🔍 應用場景</b>錯誤率超過 5% 時改回人工審核。</div><div class="cexam"><b>⚡ 考試提示</b>要事先定義並演練，不是出事後才想。</div></div>
+<div class="card"><div class="ctop"><div class="en">Staged Rollout</div><div class="zh">分階段推出</div></div><div class="cdef">依範圍、使用者或功能逐步擴大導入。</div><div class="cscene"><b>🔍 應用場景</b>先 10% 流量，再 50%，最後全面。</div><div class="cexam"><b>⚡ 考試提示</b>每一階段都要有進入下一階段的條件。</div></div>
+<div class="card"><div class="ctop"><div class="en">NIST AI RMF</div><div class="zh">AI 風險管理框架</div><div class=abbr>AI RMF 1.0</div></div><div class="cdef">美國 NIST 發布的自願性 AI 風險管理框架，核心為治理、對應、衡量、管理四項功能。</div><div class="cscene"><b>🔍 應用場景</b>用 MAP 功能盤點 AI 的使用情境與影響。</div><div class="cexam"><b>⚡ 考試提示</b>治理（GOVERN）貫穿其他三項功能。</div></div>
+<div class="card"><div class="ctop"><div class="en">Risk Tolerance</div><div class="zh">風險容忍度</div></div><div class="cdef">組織願意承擔的風險程度，影響是否導入與控制強度。</div><div class="cscene"><b>🔍 應用場景</b>醫療用途的容忍度低於行銷文案。</div><div class="cexam"><b>⚡ 考試提示</b>NIST 指出風險容忍度依情境與組織而異。</div></div>
+</div>
+<div class="sdiv"><div class="sdiv-label">4.2 AI 成效指標與評估方法</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">Resolutions per Hour</div><div class="zh">每小時解決件數</div><div class=abbr>RPH</div></div><div class="cdef">Brynjolfsson 等研究客服 AI 時使用的主要生產力指標。</div><div class="cscene"><b>🔍 應用場景</b>導入後平均約提升 14–15%。</div><div class="cexam"><b>⚡ 考試提示</b>新手提升約三成以上，高手幾乎沒有提升。</div></div>
+<div class="card"><div class="ctop"><div class="en">Heterogeneous Effects</div><div class="zh">異質性效果</div></div><div class="cdef">同一介入對不同群體的效果不同。</div><div class="cscene"><b>🔍 應用場景</b>AI 對新手幫助大，對高手幫助小。</div><div class="cexam"><b>⚡ 考試提示</b>只看平均值會錯判；要分組分析（樣題第 15 題）。</div></div>
+<div class="card"><div class="ctop"><div class="en">Human-AI Synergy</div><div class="zh">人機協同</div></div><div class="cdef">人機組合的表現優於人類與 AI 中較好的一方。</div><div class="cscene"><b>🔍 應用場景</b>鳥類影像分類：人機 90%，優於 AI 73%、人類 81%。</div><div class="cexam"><b>⚡ 考試提示</b>Vaccaro 等統合結果平均為負（g＝−0.23）。</div></div>
+<div class="card"><div class="ctop"><div class="en">Human Augmentation</div><div class="zh">人類增強</div></div><div class="cdef">人機組合的表現優於人類單獨。</div><div class="cscene"><b>🔍 應用場景</b>飯店評論辨識：人機 69% 優於人類 55%，但不如 AI 單獨 73%。</div><div class="cexam"><b>⚡ 考試提示</b>平均為正（g＝0.64）；與協同是不同概念。</div></div>
+<div class="card"><div class="ctop"><div class="en">Effect Size (Hedges&#x27; g)</div><div class="zh">效果量</div><div class=abbr>g</div></div><div class="cdef">標準化的效果大小指標，用於統合分析比較不同研究。</div><div class="cscene"><b>🔍 應用場景</b>g＝0.64 代表中等以上的正效果。</div><div class="cexam"><b>⚡ 考試提示</b>正值表示組合較好，負值表示組合較差。</div></div>
+<div class="card"><div class="ctop"><div class="en">Trustworthy AI Characteristics</div><div class="zh">可信任 AI 特性</div></div><div class="cdef">NIST 七項：有效可靠、安全、資安韌性、可問責透明、可解釋可詮釋、隱私強化、公平。</div><div class="cscene"><b>🔍 應用場景</b>評估指標不只準確率，也看公平與透明。</div><div class="cexam"><b>⚡ 考試提示</b>各特性之間可能需要取捨。</div></div>
+</div>
+<div class="sdiv"><div class="sdiv-label">4.3 持續監控與改善機制</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">Model Drift</div><div class="zh">模型漂移</div></div><div class="cdef">資料分布或環境改變，使模型表現隨時間下降。</div><div class="cscene"><b>🔍 應用場景</b>消費習慣改變後，需求預測失準。</div><div class="cexam"><b>⚡ 考試提示</b>需要持續監控輸入與輸出，並設定重新訓練條件。</div></div>
+<div class="card"><div class="ctop"><div class="en">Continuous Validation</div><div class="zh">持續驗證</div></div><div class="cdef">上線後持續確認 AI 系統仍符合需求（ISO/IEC 5338）。</div><div class="cscene"><b>🔍 應用場景</b>每月以新資料檢查預測誤差。</div><div class="cexam"><b>⚡ 考試提示</b>AI 系統上線不是終點。</div></div>
+<div class="card"><div class="ctop"><div class="en">Override Rate</div><div class="zh">覆寫率</div></div><div class="cdef">人推翻 AI 建議的比例。</div><div class="cscene"><b>🔍 應用場景</b>某類案件的覆寫率突然上升。</div><div class="cexam"><b>⚡ 考試提示</b>可能代表模型漂移或標準與現場失配。</div></div>
+<div class="card"><div class="ctop"><div class="en">Botsitting</div><div class="zh">看顧機器人工作</div></div><div class="cdef">自動化後出現的照顧、修補與協調機器的隱形工作（Hinds 與 Leonardi，2026）。</div><div class="cscene"><b>🔍 應用場景</b>員工花時間清理機器人卡住的貨架。</div><div class="cexam"><b>⚡ 考試提示</b>常不在職務說明與績效衡量中，導致負荷被低估。</div></div>
+<div class="card"><div class="ctop"><div class="en">Incident Response</div><div class="zh">事件回應</div></div><div class="cdef">發生 AI 相關事故時的通報、處置、溝通與改善程序。</div><div class="cscene"><b>🔍 應用場景</b>AI 客服答錯退款政策後的處置流程。</div><div class="cexam"><b>⚡ 考試提示</b>屬於 NIST MANAGE 功能。</div></div>
+<div class="card"><div class="ctop"><div class="en">Feedback Loop</div><div class="zh">回饋迴圈</div></div><div class="cdef">把使用者回饋與錯誤案例回送到模型與流程改善。</div><div class="cscene"><b>🔍 應用場景</b>覆寫案例定期送回訓練資料。</div><div class="cexam"><b>⚡ 考試提示</b>回饋要有負責人與時程，不能只收集。</div></div>
+<div class="card"><div class="ctop"><div class="en">Socio-technical Evaluation</div><div class="zh">社會技術評估</div></div><div class="cdef">同時評估技術表現與對人、流程、組織的影響。</div><div class="cscene"><b>🔍 應用場景</b>除準確率外也看工作負荷與滿意度。</div><div class="cexam"><b>⚡ 考試提示</b>NIST 強調 AI 風險具社會技術性質。</div></div>
+</div>
+<div class="src"><h3>📚 資料來源與閱讀範圍</h3><span>ISO/IEC 5338:2023 <em>（僅摘要）</em></span><span>NIST AI RMF 1.0（2023） <em>（全文）</em></span><span>Brynjolfsson、Li 與 Raymond（2025） <em>（工作論文全文）</em></span><span>Vaccaro 等（2024） <em>（全文）</em></span><span>Hinds 與 Leonardi（2026） <em>（僅摘要）</em></span><span>Laudon 與 Laudon <em>（教科書，依公開簡介）</em></span><div style="margin-top:6px">標示「僅摘要」或「依公開簡介」的資料，內容依摘要與公開說明整理，未讀到全文細節；數字以原始文獻為準。</div></div>
+</div>
+<a href="./" class="ipas-back" aria-label="回到目錄">☰ 目錄</a><style>.ipas-back{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:700 13px/1 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:#1F3A5F;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ipas-back:hover{background:#2C5282}.ipas-back:focus-visible{outline:3px solid #F6AD55;outline-offset:2px}</style>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資策會 層面5｜組織變革與採用 重點筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --C:#0E7C7B;--Clt:#E0F4F3;--Cdk:#0A5958;
+  --A:#D4920A;--Alt:#FFF8E1;--R:#C0392B;--Rlt:#FDECEA;--G:#3A9A6E;--Glt:#E6F5EC;
+  --bg:#F3FAF9;--s:#FFFFFF;--s2:#E8F5F4;--b:#B8E0DD;--card:#FFFFFF;
+  --t:#0B2E2D;--t2:#1F4A48;--t3:#4A7472;
+  --font:'Nunito','Noto Sans TC',sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#08201F;--s:#0D2C2B;--s2:#123837;--b:#1F5452;--card:#0D2C2B;
+  --t:#D3F0EE;--t2:#A6D3D0;--t3:#7AAFAB;--Clt:#123837;--Cdk:#7FD6D3;--Alt:#2A2000;--Rlt:#2A1010;--Glt:#10291C;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--font);min-height:100vh}
+.hero{background:linear-gradient(135deg,#0A5958 0%,#0E7C7B 60%,#2FA6A0 100%);padding:34px 40px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-sub{font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;color:#fff;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chips a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.chips a.on{background:#fff;color:#0A5958}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.wrap>*{min-width:0}
+.src{background:var(--s);border:1.5px dashed var(--b);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:11.5px;color:var(--t2);line-height:1.7}
+.src h3{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:6px}
+.src span{display:inline-block;background:var(--s2);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0}
+.src em{font-style:normal;color:var(--t3)}
+.sec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:26px}
+.sec-card{background:var(--s);border-radius:14px;border:1.5px solid var(--b);overflow:hidden}
+.sec-head{background:var(--Clt);padding:14px 16px 10px;border-bottom:2px solid var(--C)}
+.sec-num{font-size:10px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:3px}
+.sec-name{font-size:16px;font-weight:900;color:var(--Cdk);line-height:1.25}
+.sec-en{font-size:10px;color:var(--t3);font-weight:600;margin-top:2px}
+.sec-body{padding:14px 16px}
+.item{margin-bottom:12px}
+.item-title{font-size:12.5px;font-weight:800;color:var(--C);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.item-title::before{content:'▸';font-size:10px}
+.item-desc{font-size:12px;color:var(--t2);line-height:1.6}
+.item-desc b{color:var(--t)}
+.tag{display:inline-block;background:var(--Clt);color:var(--Cdk);font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:10px;margin:3px 2px 0 0}
+.risk-strip{background:var(--s);border:1.5px solid var(--b);border-radius:12px;padding:18px 22px;margin-bottom:24px}
+.risk-strip h3{font-size:12px;font-weight:800;color:var(--C);letter-spacing:1px;margin-bottom:12px}
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.rsk{background:var(--s2);border-radius:8px;padding:10px 12px;border-left:3px solid var(--C)}
+.rsk-name{font-size:12.5px;font-weight:900;color:var(--Cdk);margin-bottom:3px}
+.rsk-sub{font-size:10px;font-weight:700;color:var(--C);margin-bottom:3px}
+.rsk-desc{font-size:11px;color:var(--t2);line-height:1.5}
+.exam-box{background:var(--Alt);border:2px solid var(--A);border-radius:12px;padding:18px 22px}
+.exam-box h3{font-size:12px;font-weight:800;color:var(--A);letter-spacing:1px;margin-bottom:10px}
+.exam-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.exam-item{font-size:12px;color:var(--t2);line-height:1.55;padding-left:14px;position:relative}
+.exam-item::before{content:'★';position:absolute;left:0;color:var(--A);font-size:10px}
+@media(max-width:860px){.sec-grid{grid-template-columns:1fr}.exam-list{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding:26px 20px 20px}.hero-title{font-size:24px}.wrap{padding:22px 14px 80px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sub">資策會 AI 人機協作架構師・層面 5・重點筆記</div>
+  <div class="hero-title">組織變革與採用</div>
+  <div class="hero-desc">工具有效不等於有人用：採用意願、促進條件、信任擴散、變革步驟，以及能力保存與人力資本。</div>
+  <div class="hero-badge">配分 15%　｜　Organizational Change &amp; Adoption</div>
+  <div class="chips"><a href="s4-ch5-notes.html" class=on>重點筆記</a><a href="s4-ch5-terms.html">名詞解釋</a><a href="s4-ch5-cases.html">案例分析</a><a href="../slides/ipas-slides/s4-ch5.html">▶ 動畫簡報</a><a href="ai-hca-architect.html">考試總覽</a></div>
+</div>
+
+<div class="wrap">
+<div class="sec-grid">
+<div class="sec-card"><div class="sec-head"><div class="sec-num">5.1</div><div class="sec-name">使用者採用與變革阻力</div><div class="sec-en">Adoption &amp; Resistance</div></div><div class="sec-body">
+<div class="item"><div class="item-title">UTAUT 四個核心構面</div><div class="item-desc">Venkatesh 等（2003）：<b>績效期望</b>（覺得有用）、<b>努力期望</b>（覺得好用）、<b>社會影響</b>（重要的人認為應該用）影響使用意圖；<b>促進條件</b>（資源、支援、相容性）直接影響實際使用。</div><div><span class="tag">UTAUT</span></div></div>
+<div class="item"><div class="item-title">四個調節變數</div><div class="item-desc">性別、年齡、經驗、自願性，會改變各構面的影響強度。例如強制使用時，社會影響較重要。</div></div>
+<div class="item"><div class="item-title">願意用，不等於會用</div><div class="item-desc">使用者覺得有用卻沒在用，常是<b>促進條件</b>不足：沒有時間、權限、教學，或與現有系統不相容。</div><div><span class="tag">樣題 18</span></div></div>
+<div class="item"><div class="item-title">阻力也是資訊</div><div class="item-desc">抗拒可能反映真實的風險、工作負荷或流程不合理，要先了解原因，再決定溝通、調整或支援。</div></div>
+</div></div>
+<div class="sec-card"><div class="sec-head"><div class="sec-num">5.2</div><div class="sec-name">角色調整與能力培養</div><div class="sec-en">Roles &amp; Capabilities</div></div><div class="sec-body">
+<div class="item"><div class="item-title">互補觀：人力資本的轉化</div><div class="item-desc">Tsai 等（2025）：把機器人當互補而非替代，能讓人力資本轉成新的、難以模仿的資源，形成競爭優勢。現代汽車喬治亞廠約 1,000 台以上機器人與約 1,500 名員工協作。</div><div><span class="tag">Tsai 2025</span></div></div>
+<div class="item"><div class="item-title">實踐智慧與去技能化</div><div class="item-desc">Lindebaum 等（2026）：過度依賴 AI 可能讓人失去在具體情境中做出好判斷的能力（實踐智慧）。要保留人練習判斷的機會。</div><div><span class="tag">Phronesis</span></div></div>
+<div class="item"><div class="item-title">角色重新設計</div><div class="item-desc">AI 接手例行工作後，要明確定義人的新職責：處理例外、監督、改善、與顧客互動，並調整績效衡量。</div></div>
+<div class="item"><div class="item-title">訓練不只教操作</div><div class="item-desc">要訓練判斷 AI 何時可靠、如何覆寫與回報；也要訓練設計與採購 AI 的人具備工作設計觀念（Parker 與 Grote，2022）。</div></div>
+</div></div>
+<div class="sec-card"><div class="sec-head"><div class="sec-num">5.3</div><div class="sec-name">組織推廣與擴散</div><div class="sec-en">Diffusion &amp; Scaling</div></div><div class="sec-body">
+<div class="item"><div class="item-title">信任會擴散</div><div class="item-desc">Duan 等（2025）：在三人一組的人機團隊中，具可信度的人表達對 AI 的信任或不信任，會帶動其他成員跟著改變。</div><div><span class="tag">樣題 19</span></div></div>
+<div class="item"><div class="item-title">意見領袖</div><div class="item-desc">推廣時找值得信任、具專業聲望的成員先試用並分享真實經驗，比單向宣導有效。</div></div>
+<div class="item"><div class="item-title">Kotter 八步驟</div><div class="item-desc">建立急迫感 → 組成領導聯盟 → 形成願景 → 溝通願景 → 授權行動 → 創造短期成果 → 鞏固成果並推動更多變革 → 將新作法融入文化。</div><div><span class="tag">Kotter</span></div></div>
+<div class="item"><div class="item-title">組織發展</div><div class="item-desc">Cummings 與 Worley：以行為科學為基礎、有計畫的組織改善，重視參與、診斷與持續學習。</div><div><span class="tag">OD</span></div></div>
+<div class="item"><div class="item-title">組織設計要一起調整</div><div class="item-desc">Burton、Obel 與 Håkonsson：策略、結構、流程、人員與協調控制要彼此配合；導入 AI 後，任何一項失配都會影響效果。</div></div>
+</div></div>
+</div>
+<div class="risk-strip"><h3>Kotter 變革八步驟</h3><div class="risk-grid">
+<div class="rsk"><div class="rsk-name">1 急迫感</div><div class="rsk-sub">為什麼現在</div><div class="rsk-desc">讓大家理解不改變的代價。</div></div>
+<div class="rsk"><div class="rsk-name">2 領導聯盟</div><div class="rsk-sub">有力的推動者</div><div class="rsk-desc">組成有權力與公信力的團隊。</div></div>
+<div class="rsk"><div class="rsk-name">3 願景</div><div class="rsk-sub">要去哪裡</div><div class="rsk-desc">形成清楚的變革願景與策略。</div></div>
+<div class="rsk"><div class="rsk-name">4 溝通</div><div class="rsk-sub">反覆說明</div><div class="rsk-desc">用各種管道持續溝通願景。</div></div>
+<div class="rsk"><div class="rsk-name">5 授權</div><div class="rsk-sub">移除障礙</div><div class="rsk-desc">改變阻礙新作法的結構與制度。</div></div>
+<div class="rsk"><div class="rsk-name">6 短期成果</div><div class="rsk-sub">看得見的勝利</div><div class="rsk-desc">規劃並公開早期成果。</div></div>
+<div class="rsk"><div class="rsk-name">7 鞏固擴大</div><div class="rsk-sub">不要太早慶功</div><div class="rsk-desc">用成果的公信力推動更多改變。</div></div>
+<div class="rsk"><div class="rsk-name">8 融入文化</div><div class="rsk-sub">變成日常</div><div class="rsk-desc">把新作法與組織成功連結。</div></div>
+</div></div>
+<div class="exam-box"><h3>⭐ 考試重點</h3><div class="exam-list"><div class="exam-item">覺得有用卻沒在用 → 先檢查促進條件</div><div class="exam-item">績效期望、努力期望、社會影響 → 意圖；促進條件 → 使用</div><div class="exam-item">找可信任的成員帶動信任擴散</div><div class="exam-item">互補觀比替代觀更能形成難以模仿的優勢</div><div class="exam-item">保留人練習判斷的機會，避免去技能化</div><div class="exam-item">Kotter：短期成果要規劃，也不要太早宣布勝利</div></div></div>
+<div class="src"><h3>📚 資料來源與閱讀範圍</h3><span>Venkatesh 等（2003） <em>（摘要與公開版本）</em></span><span>Kotter（1996／2012） <em>（專書，依公開簡介）</em></span><span>Cummings 與 Worley <em>（教科書，依公開簡介）</em></span><span>Duan 等（2025） <em>（僅摘要）</em></span><span>Tsai 等（2025） <em>（摘要與新聞稿）</em></span><span>Burton、Obel 與 Håkonsson <em>（教科書，依公開簡介）</em></span><span>Lindebaum 等（2026） <em>（僅摘要）</em></span><div style="margin-top:6px">標示「僅摘要」或「依公開簡介」的資料，內容依摘要與公開說明整理，未讀到全文細節；數字以原始文獻為準。</div></div>
+</div>
+<a href="./" class="ipas-back" aria-label="回到目錄">☰ 目錄</a><style>.ipas-back{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:700 13px/1 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:#1F3A5F;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ipas-back:hover{background:#2C5282}.ipas-back:focus-visible{outline:3px solid #F6AD55;outline-offset:2px}</style>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資策會 層面1｜AI 基礎與能力邊界 名詞解釋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --C:#0E7C7B;--Clt:#E0F4F3;--Cdk:#0A5958;
+  --A:#D4920A;--Alt:#FFF8E1;--R:#C0392B;--Rlt:#FDECEA;--G:#3A9A6E;--Glt:#E6F5EC;
+  --bg:#F3FAF9;--s:#FFFFFF;--s2:#E8F5F4;--b:#B8E0DD;--card:#FFFFFF;
+  --t:#0B2E2D;--t2:#1F4A48;--t3:#4A7472;
+  --font:'Nunito','Noto Sans TC',sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#08201F;--s:#0D2C2B;--s2:#123837;--b:#1F5452;--card:#0D2C2B;
+  --t:#D3F0EE;--t2:#A6D3D0;--t3:#7AAFAB;--Clt:#123837;--Cdk:#7FD6D3;--Alt:#2A2000;--Rlt:#2A1010;--Glt:#10291C;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--font);min-height:100vh}
+.hero{background:linear-gradient(135deg,#0A5958 0%,#0E7C7B 60%,#2FA6A0 100%);padding:34px 40px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-sub{font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;color:#fff;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chips a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.chips a.on{background:#fff;color:#0A5958}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.wrap>*{min-width:0}
+.src{background:var(--s);border:1.5px dashed var(--b);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:11.5px;color:var(--t2);line-height:1.7}
+.src h3{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:6px}
+.src span{display:inline-block;background:var(--s2);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0}
+.src em{font-style:normal;color:var(--t3)}
+.sdiv{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.sdiv-label{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1px;white-space:nowrap}
+.sdiv-line{flex:1;height:1.5px;background:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1.5px solid var(--b);border-left:4px solid var(--C);min-width:0}
+.ctop{padding:9px 10px 7px;background:var(--Clt)}
+.ctop .en{font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--Cdk);opacity:.85;overflow-wrap:anywhere}
+.ctop .zh{font-size:14.5px;font-weight:900;color:var(--Cdk);line-height:1.25;margin:2px 0}
+.ctop .abbr{display:inline-block;background:var(--C);color:#fff;font-size:8.5px;font-weight:800;padding:1px 7px;border-radius:10px;margin-top:2px}
+.cdef{padding:7px 10px;font-size:11.5px;line-height:1.6;border-top:1px dashed var(--b);flex:1;color:var(--t2)}
+.cscene{margin:0 10px 6px;background:var(--s2);border-radius:7px;padding:5px 8px;font-size:11px;color:var(--t2)}
+.cscene b{font-size:9px;font-weight:800;letter-spacing:.8px;display:block;margin-bottom:2px;color:var(--C)}
+.cexam{margin:0 10px 10px;border-radius:7px;padding:5px 8px;font-size:11px;color:var(--t2);border:1.5px solid var(--A);background:var(--Alt)}
+.cexam b{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--A);display:block;margin-bottom:2px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding:26px 20px 20px}.hero-title{font-size:24px}.wrap{padding:22px 14px 80px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sub">資策會 AI 人機協作架構師・層面 1・名詞解釋</div>
+  <div class="hero-title">AI 基礎與能力邊界 — 20 個核心名詞</div>
+  <div class="hero-desc">每張卡片包含定義、應用場景與考試提示。</div>
+  <div class="hero-badge">配分 15%　｜　AI Foundations &amp; Capability Boundaries</div>
+  <div class="chips"><a href="s4-ch1-notes.html">重點筆記</a><a href="s4-ch1-terms.html" class=on>名詞解釋</a><a href="s4-ch1-cases.html">案例分析</a><a href="../slides/ipas-slides/s4-ch1.html">▶ 動畫簡報</a><a href="ai-hca-architect.html">考試總覽</a></div>
+</div>
+
+<div class="wrap">
+<div class="sdiv"><div class="sdiv-label">1.1 AI 基礎概念與技術類型</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">AI System</div><div class="zh">AI 系統</div></div><div class="cdef">針對人所設定的目標，產生內容、預測、建議或決策等輸出的工程系統（ISO/IEC 22989）。</div><div class="cscene"><b>🔍 應用場景</b>盤點公司內哪些系統算 AI、哪些只是傳統規則程式。</div><div class="cexam"><b>⚡ 考試提示</b>目標由人設定；AI 系統本身不決定要追求什麼目標。</div></div>
+<div class="card"><div class="ctop"><div class="en">Rational Agent</div><div class="zh">理性代理</div></div><div class="cdef">能感知環境並採取行動，以最大化預期績效的代理（Russell 與 Norvig）。</div><div class="cscene"><b>🔍 應用場景</b>把客服機器人拆成感知（讀訊息）、決策（選回覆）、行動（發送）。</div><div class="cexam"><b>⚡ 考試提示</b>評估代理用 PEAS：績效衡量、環境、致動器、感測器。</div></div>
+<div class="card"><div class="ctop"><div class="en">Machine Learning</div><div class="zh">機器學習</div><div class=abbr>ML</div></div><div class="cdef">從資料中學出規律，而不是由人逐條撰寫規則；輸出通常帶有機率性。</div><div class="cscene"><b>🔍 應用場景</b>用歷史訂單預測退貨率。</div><div class="cexam"><b>⚡ 考試提示</b>能用明確規則判斷的事，不一定需要 ML；ML 的輸出不保證 100% 遵守規則。</div></div>
+<div class="card"><div class="ctop"><div class="en">Foundation Model</div><div class="zh">基礎模型</div></div><div class="cdef">以大規模資料預訓練、可再調整後用於多種下游任務的模型（Schneider 等，2024）。</div><div class="cscene"><b>🔍 應用場景</b>同一個大型語言模型同時支援客服、摘要、翻譯。</div><div class="cexam"><b>⚡ 考試提示</b>優點是開發快；風險是同質化，許多應用共用同一缺陷。</div></div>
+<div class="card"><div class="ctop"><div class="en">Homogenization</div><div class="zh">同質化</div></div><div class="cdef">多個應用建立在同一個基礎模型上，導致行為與錯誤模式趨於一致。</div><div class="cscene"><b>🔍 應用場景</b>全公司五個部門用同一模型，某類錯誤同時出現在所有部門。</div><div class="cexam"><b>⚡ 考試提示</b>分散驗證、各用途獨立評估，避免單點失效擴散。</div></div>
+<div class="card"><div class="ctop"><div class="en">Generative AI</div><div class="zh">生成式 AI</div><div class=abbr>GenAI</div></div><div class="cdef">模仿輸入資料的結構與特性，產生新的合成內容（文字、影像、程式碼等）的 AI。</div><div class="cscene"><b>🔍 應用場景</b>撰寫報告草稿、產生產品圖。</div><div class="cexam"><b>⚡ 考試提示</b>NIST AI 600-1 專為生成式 AI 整理 12 類風險。</div></div>
+<div class="card"><div class="ctop"><div class="en">Parametric Memory</div><div class="zh">參數記憶</div></div><div class="cdef">儲存在模型權重中的知識；更新需要重新訓練，也難以追溯出處。</div><div class="cscene"><b>🔍 應用場景</b>模型記得的法規可能停留在訓練當時的版本。</div><div class="cexam"><b>⚡ 考試提示</b>知識常更新時，不宜只依賴參數記憶。</div></div>
+<div class="card"><div class="ctop"><div class="en">Non-parametric Memory</div><div class="zh">非參數記憶</div></div><div class="cdef">模型以外、可檢索的外部知識庫（例如向量索引的文件庫），可直接修改與檢查。</div><div class="cscene"><b>🔍 應用場景</b>把最新版公司規章放進檢索索引。</div><div class="cexam"><b>⚡ 考試提示</b>RAG 結合參數記憶與非參數記憶。</div></div>
+<div class="card"><div class="ctop"><div class="en">Retrieval-Augmented Generation</div><div class="zh">檢索增強生成</div><div class=abbr>RAG</div></div><div class="cdef">先檢索相關文件，再讓生成模型根據文件產生答案（Lewis 等，2020）。</div><div class="cscene"><b>🔍 應用場景</b>客服回答前先查最新保單條款。</div><div class="cexam"><b>⚡ 考試提示</b>換掉索引就能更新知識，並可附上出處；處理的是知識層問題。</div></div>
+<div class="card"><div class="ctop"><div class="en">Fine-tuning</div><div class="zh">微調</div></div><div class="cdef">用特定任務資料繼續訓練模型，調整其輸出行為。</div><div class="cscene"><b>🔍 應用場景</b>讓模型穩定輸出公司固定的報告格式。</div><div class="cexam"><b>⚡ 考試提示</b>適合需求穩定、範例足量、提示改善已有限時；不適合用來追最新知識。</div></div>
+</div>
+<div class="sdiv"><div class="sdiv-label">1.2 AI 能力、適用範圍與使用風險</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">Hallucination</div><div class="zh">幻覺</div></div><div class="cdef">模型產出不忠於來源、或無意義的內容（Ji 等，2023）。</div><div class="cscene"><b>🔍 應用場景</b>摘要中出現原文沒有的條款。</div><div class="cexam"><b>⚡ 考試提示</b>分為內在幻覺與外在幻覺，處理方式不同。</div></div>
+<div class="card"><div class="ctop"><div class="en">Intrinsic Hallucination</div><div class="zh">內在幻覺</div></div><div class="cdef">輸出內容與提供的來源直接矛盾。</div><div class="cscene"><b>🔍 應用場景</b>原文寫「三年」，摘要寫成「五年」。</div><div class="cexam"><b>⚡ 考試提示</b>可用與來源比對的方式偵測。</div></div>
+<div class="card"><div class="ctop"><div class="en">Extrinsic Hallucination</div><div class="zh">外在幻覺</div></div><div class="cdef">輸出內容無法從來源驗證，既不能證實也不能否定。</div><div class="cscene"><b>🔍 應用場景</b>摘要多了一句原文沒提到的背景說明。</div><div class="cexam"><b>⚡ 考試提示</b>要求逐點附出處，讓人能快速查證。</div></div>
+<div class="card"><div class="ctop"><div class="en">Confabulation</div><div class="zh">虛構</div></div><div class="cdef">NIST AI 600-1 用語：以有把握的語氣產出錯誤內容，可能與前文自相矛盾。</div><div class="cscene"><b>🔍 應用場景</b>聊天機器人信心十足地給出不存在的法條編號。</div><div class="cexam"><b>⚡ 考試提示</b>語氣有把握不代表內容正確。</div></div>
+<div class="card"><div class="ctop"><div class="en">Automation Bias</div><div class="zh">自動化偏誤</div></div><div class="cdef">過度順從自動化系統的輸出，即使有相反證據也照單全收。</div><div class="cscene"><b>🔍 應用場景</b>審核員看到 AI 判定「低風險」就不再細看。</div><div class="cexam"><b>⚡ 考試提示</b>EU AI Act 第 14 條要求讓監督者能察覺自動化偏誤。</div></div>
+<div class="card"><div class="ctop"><div class="en">Over-reliance</div><div class="zh">過度依賴</div></div><div class="cdef">對 AI 輸出的信任超過其實際可靠度。</div><div class="cscene"><b>🔍 應用場景</b>把 AI 草稿直接送出，不再核對。</div><div class="cexam"><b>⚡ 考試提示</b>屬於 NIST AI 600-1 的「人機配置」風險。</div></div>
+<div class="card"><div class="ctop"><div class="en">Algorithm Aversion</div><div class="zh">演算法厭惡</div></div><div class="cdef">專家不必要地迴避使用 AI，放棄了它能帶來的效益。</div><div class="cscene"><b>🔍 應用場景</b>資深醫師因一次錯誤就完全拒用輔助判讀工具。</div><div class="cexam"><b>⚡ 考試提示</b>與過度依賴相反；兩者都是信任沒有校準。</div></div>
+<div class="card"><div class="ctop"><div class="en">NIST AI 600-1</div><div class="zh">生成式 AI 風險側寫</div></div><div class="cdef">NIST 於 2024 年 7 月發布、作為 AI RMF 配套的生成式 AI 風險指引，列出 12 類風險與 200 多項建議作法。</div><div class="cscene"><b>🔍 應用場景</b>企業建立生成式 AI 使用政策時對照檢查。</div><div class="cexam"><b>⚡ 考試提示</b>屬自願性指引，不是法律；主要考量：治理、部署前測試、內容來源、事件揭露。</div></div>
+<div class="card"><div class="ctop"><div class="en">Value Chain &amp; Component Integration</div><div class="zh">價值鏈與元件整合風險</div></div><div class="cdef">使用來源不明或未經審查的第三方模型、資料與元件，降低透明度與問責。</div><div class="cscene"><b>🔍 應用場景</b>採購外部模型 API 時，未評估供應商的資料來源。</div><div class="cexam"><b>⚡ 考試提示</b>對策：供應商風險評估、盡職調查、第三方事件應變計畫。</div></div>
+<div class="card"><div class="ctop"><div class="en">Managing with AI</div><div class="zh">用 AI 管理</div></div><div class="cdef">Hillebrand 等（2025）整合「人機協作」與「演算法管理」兩條研究線的框架。</div><div class="cscene"><b>🔍 應用場景</b>同一家公司用 AI 協助主管決策，也用 AI 派班給外送員。</div><div class="cexam"><b>⚡ 考試提示</b>人機協作偏自願與增強；演算法管理偏控制與協調，社會影響較大。</div></div>
+</div>
+<div class="src"><h3>📚 資料來源與閱讀範圍</h3><span>ISO/IEC 22989:2022 <em>（僅摘要）</em></span><span>Russell 與 Norvig（2020） <em>（教科書，依公開簡介）</em></span><span>Schneider 等（2024） <em>（僅摘要）</em></span><span>Lewis 等（2020） <em>（全文）</em></span><span>Ji 等（2023） <em>（全文目錄與摘要）</em></span><span>NIST AI 600-1（2024） <em>（全文）</em></span><span>Hillebrand 等（2025） <em>（僅摘要與作者說明）</em></span><span>Shneiderman（2022） <em>（作者公開論文）</em></span><div style="margin-top:6px">標示「僅摘要」或「依公開簡介」的資料，內容依摘要與公開說明整理，未讀到全文細節；數字以原始文獻為準。</div></div>
+</div>
+<a href="./" class="ipas-back" aria-label="回到目錄">☰ 目錄</a><style>.ipas-back{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:700 13px/1 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:#1F3A5F;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ipas-back:hover{background:#2C5282}.ipas-back:focus-visible{outline:3px solid #F6AD55;outline-offset:2px}</style>
+</body>
+</html>

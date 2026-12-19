@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資策會 層面4｜AI 導入與成效評估 重點筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --C:#0E7C7B;--Clt:#E0F4F3;--Cdk:#0A5958;
+  --A:#D4920A;--Alt:#FFF8E1;--R:#C0392B;--Rlt:#FDECEA;--G:#3A9A6E;--Glt:#E6F5EC;
+  --bg:#F3FAF9;--s:#FFFFFF;--s2:#E8F5F4;--b:#B8E0DD;--card:#FFFFFF;
+  --t:#0B2E2D;--t2:#1F4A48;--t3:#4A7472;
+  --font:'Nunito','Noto Sans TC',sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#08201F;--s:#0D2C2B;--s2:#123837;--b:#1F5452;--card:#0D2C2B;
+  --t:#D3F0EE;--t2:#A6D3D0;--t3:#7AAFAB;--Clt:#123837;--Cdk:#7FD6D3;--Alt:#2A2000;--Rlt:#2A1010;--Glt:#10291C;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--font);min-height:100vh}
+.hero{background:linear-gradient(135deg,#0A5958 0%,#0E7C7B 60%,#2FA6A0 100%);padding:34px 40px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-sub{font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;color:#fff;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chips a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.chips a.on{background:#fff;color:#0A5958}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.wrap>*{min-width:0}
+.src{background:var(--s);border:1.5px dashed var(--b);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:11.5px;color:var(--t2);line-height:1.7}
+.src h3{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:6px}
+.src span{display:inline-block;background:var(--s2);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0}
+.src em{font-style:normal;color:var(--t3)}
+.sec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:26px}
+.sec-card{background:var(--s);border-radius:14px;border:1.5px solid var(--b);overflow:hidden}
+.sec-head{background:var(--Clt);padding:14px 16px 10px;border-bottom:2px solid var(--C)}
+.sec-num{font-size:10px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:3px}
+.sec-name{font-size:16px;font-weight:900;color:var(--Cdk);line-height:1.25}
+.sec-en{font-size:10px;color:var(--t3);font-weight:600;margin-top:2px}
+.sec-body{padding:14px 16px}
+.item{margin-bottom:12px}
+.item-title{font-size:12.5px;font-weight:800;color:var(--C);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.item-title::before{content:'▸';font-size:10px}
+.item-desc{font-size:12px;color:var(--t2);line-height:1.6}
+.item-desc b{color:var(--t)}
+.tag{display:inline-block;background:var(--Clt);color:var(--Cdk);font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:10px;margin:3px 2px 0 0}
+.risk-strip{background:var(--s);border:1.5px solid var(--b);border-radius:12px;padding:18px 22px;margin-bottom:24px}
+.risk-strip h3{font-size:12px;font-weight:800;color:var(--C);letter-spacing:1px;margin-bottom:12px}
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.rsk{background:var(--s2);border-radius:8px;padding:10px 12px;border-left:3px solid var(--C)}
+.rsk-name{font-size:12.5px;font-weight:900;color:var(--Cdk);margin-bottom:3px}
+.rsk-sub{font-size:10px;font-weight:700;color:var(--C);margin-bottom:3px}
+.rsk-desc{font-size:11px;color:var(--t2);line-height:1.5}
+.exam-box{background:var(--Alt);border:2px solid var(--A);border-radius:12px;padding:18px 22px}
+.exam-box h3{font-size:12px;font-weight:800;color:var(--A);letter-spacing:1px;margin-bottom:10px}
+.exam-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.exam-item{font-size:12px;color:var(--t2);line-height:1.55;padding-left:14px;position:relative}
+.exam-item::before{content:'★';position:absolute;left:0;color:var(--A);font-size:10px}
+@media(max-width:860px){.sec-grid{grid-template-columns:1fr}.exam-list{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding:26px 20px 20px}.hero-title{font-size:24px}.wrap{padding:22px 14px 80px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sub">資策會 AI 人機協作架構師・層面 4・重點筆記</div>
+  <div class="hero-title">AI 導入與成效評估</div>
+  <div class="hero-desc">從試點到上線：生命週期管理、風險管理、成效指標、回退方案，以及「整體表現」與「人機協同」的區別。</div>
+  <div class="hero-badge">配分 20%　｜　AI Implementation &amp; Evaluation</div>
+  <div class="chips"><a href="s4-ch4-notes.html" class=on>重點筆記</a><a href="s4-ch4-terms.html">名詞解釋</a><a href="s4-ch4-cases.html">案例分析</a><a href="../slides/ipas-slides/s4-ch4.html">▶ 動畫簡報</a><a href="ai-hca-architect.html">考試總覽</a></div>
+</div>
+
+<div class="wrap">
+<div class="sec-grid">
+<div class="sec-card"><div class="sec-head"><div class="sec-num">4.1</div><div class="sec-name">導入規劃與試點設計</div><div class="sec-en">Planning &amp; Pilots</div></div><div class="sec-body">
+<div class="item"><div class="item-title">ISO/IEC 5338 生命週期</div><div class="item-desc">以系統與軟體生命週期標準（ISO/IEC 15288、12207）為基礎，新增 AI 特有流程：<b>知識取得、AI 資料工程、持續驗證</b>。</div><div><span class="tag">ISO/IEC 5338</span></div></div>
+<div class="item"><div class="item-title">試點要先定義</div><div class="item-desc">成功指標、比較基準、樣本範圍、停止條件與<b>回退方案</b>，都要在試點開始前寫好。</div><div><span class="tag">樣題 14</span></div></div>
+<div class="item"><div class="item-title">人與流程也要試點</div><div class="item-desc">試點不只測模型準確率，還要測交接、異常處理、人工複核負荷與使用者是否真的照新流程做。</div></div>
+<div class="item"><div class="item-title">NIST AI RMF 四項功能</div><div class="item-desc"><b>治理 GOVERN</b>（貫穿全程的文化、角色、政策）、<b>對應 MAP</b>（釐清情境與風險）、<b>衡量 MEASURE</b>（分析、評估與追蹤）、<b>管理 MANAGE</b>（排序並處置風險）。</div><div><span class="tag">NIST AI RMF</span></div></div>
+</div></div>
+<div class="sec-card"><div class="sec-head"><div class="sec-num">4.2</div><div class="sec-name">成效指標與評估方法</div><div class="sec-en">Metrics &amp; Evaluation</div></div><div class="sec-body">
+<div class="item"><div class="item-title">平均值之外要看分組</div><div class="item-desc">Brynjolfsson 等（2025）：客服 AI 讓每小時解決件數平均提升約 14–15%，<b>新手與低技能者提升約 34–36%</b>，資深高手幾乎沒有提升。</div><div><span class="tag">樣題 15</span></div></div>
+<div class="item"><div class="item-title">不只看速度</div><div class="item-desc">同一研究也看處理時間、客戶情緒、主管介入要求與離職率，才能判斷整體效果。</div></div>
+<div class="item"><div class="item-title">整體表現 vs 人機協同</div><div class="item-desc">Vaccaro 等（2024）統合 106 項實驗：人機組合平均<b>優於人類單獨</b>（g＝0.64），但<b>不如人與 AI 中較好的一方</b>（g＝−0.23）。</div><div><span class="tag">樣題 16</span></div></div>
+<div class="item"><div class="item-title">任務類型影響結果</div><div class="item-desc">決策型任務的人機組合較差（−0.27），創作型任務較好（+0.19）；人比 AI 強時組合有加分（+0.46），AI 比人強時組合反而扣分（−0.54）。</div><div><span class="tag">Vaccaro 2024</span></div></div>
+<div class="item"><div class="item-title">可信任 AI 的七項特性</div><div class="item-desc">NIST：有效且可靠、安全、資安與韌性、可問責且透明、可解釋與可詮釋、隱私強化、公平且有害偏誤受管理。</div></div>
+</div></div>
+<div class="sec-card"><div class="sec-head"><div class="sec-num">4.3</div><div class="sec-name">持續監控與改善</div><div class="sec-en">Monitoring &amp; Improvement</div></div><div class="sec-body">
+<div class="item"><div class="item-title">模型會漂移</div><div class="item-desc">資料分布或環境改變時，模型表現會下降。上線後要持續監控輸入資料、輸出品質與業務指標。</div><div><span class="tag">Drift</span></div></div>
+<div class="item"><div class="item-title">持續驗證</div><div class="item-desc">ISO/IEC 5338 的 AI 特有流程之一：上線後持續確認模型仍符合需求，必要時重新訓練。</div></div>
+<div class="item"><div class="item-title">監控也要看人</div><div class="item-desc">覆寫率、採納率、人工複核時間、員工抱怨與離職，都是人機協作是否健康的訊號。</div></div>
+<div class="item"><div class="item-title">隱形工作：看顧機器人</div><div class="item-desc">Hinds 與 Leonardi（2026）：自動化後常出現照顧、修補與協調機器的新工作，這些工作不在原本的職務說明中，容易被忽略。</div><div><span class="tag">Botsitting</span></div></div>
+<div class="item"><div class="item-title">回退與停止條件</div><div class="item-desc">預先定義觸發條件（例如錯誤率超過門檻）與回到舊流程的步驟，並定期演練。</div></div>
+</div></div>
+</div>
+<div class="risk-strip"><h3>NIST AI RMF 核心：四項功能</h3><div class="risk-grid">
+<div class="rsk"><div class="rsk-name">GOVERN 治理</div><div class="rsk-sub">貫穿全程</div><div class="rsk-desc">建立風險文化、政策、角色與問責，是其他三項的基礎。</div></div>
+<div class="rsk"><div class="rsk-name">MAP 對應</div><div class="rsk-sub">釐清情境</div><div class="rsk-desc">確認用途、利害關係人、影響與風險來源。</div></div>
+<div class="rsk"><div class="rsk-name">MEASURE 衡量</div><div class="rsk-sub">量化與追蹤</div><div class="rsk-desc">用量化與質化方法分析、評估、監測風險與可信度。</div></div>
+<div class="rsk"><div class="rsk-name">MANAGE 管理</div><div class="rsk-sub">排序與處置</div><div class="rsk-desc">依風險優先順序分配資源、回應事件、持續改善。</div></div>
+</div></div>
+<div class="exam-box"><h3>⭐ 考試重點</h3><div class="exam-list"><div class="exam-item">試點前先定義指標、基準、範圍、停止條件與回退方案</div><div class="exam-item">看平均值也要看分組：新手與高手效果可能相反</div><div class="exam-item">人機組合優於人類單獨 ≠ 優於最佳單方</div><div class="exam-item">決策型任務、AI 比人強時，人機組合較容易扣分</div><div class="exam-item">上線後持續監控資料漂移與業務指標</div><div class="exam-item">覆寫率、複核時間、隱形看顧工作都是監控對象</div><div class="exam-item">NIST AI RMF：治理貫穿全程，對應、衡量、管理循環</div></div></div>
+<div class="src"><h3>📚 資料來源與閱讀範圍</h3><span>ISO/IEC 5338:2023 <em>（僅摘要）</em></span><span>NIST AI RMF 1.0（2023） <em>（全文）</em></span><span>Brynjolfsson、Li 與 Raymond（2025） <em>（工作論文全文）</em></span><span>Vaccaro 等（2024） <em>（全文）</em></span><span>Hinds 與 Leonardi（2026） <em>（僅摘要）</em></span><span>Laudon 與 Laudon <em>（教科書，依公開簡介）</em></span><div style="margin-top:6px">標示「僅摘要」或「依公開簡介」的資料，內容依摘要與公開說明整理，未讀到全文細節；數字以原始文獻為準。</div></div>
+</div>
+<a href="./" class="ipas-back" aria-label="回到目錄">☰ 目錄</a><style>.ipas-back{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:700 13px/1 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:#1F3A5F;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ipas-back:hover{background:#2C5282}.ipas-back:focus-visible{outline:3px solid #F6AD55;outline-offset:2px}</style>
+</body>
+</html>

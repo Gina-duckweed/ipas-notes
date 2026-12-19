@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資策會 層面3｜人機協作設計 重點筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --C:#0E7C7B;--Clt:#E0F4F3;--Cdk:#0A5958;
+  --A:#D4920A;--Alt:#FFF8E1;--R:#C0392B;--Rlt:#FDECEA;--G:#3A9A6E;--Glt:#E6F5EC;
+  --bg:#F3FAF9;--s:#FFFFFF;--s2:#E8F5F4;--b:#B8E0DD;--card:#FFFFFF;
+  --t:#0B2E2D;--t2:#1F4A48;--t3:#4A7472;
+  --font:'Nunito','Noto Sans TC',sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#08201F;--s:#0D2C2B;--s2:#123837;--b:#1F5452;--card:#0D2C2B;
+  --t:#D3F0EE;--t2:#A6D3D0;--t3:#7AAFAB;--Clt:#123837;--Cdk:#7FD6D3;--Alt:#2A2000;--Rlt:#2A1010;--Glt:#10291C;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--font);min-height:100vh}
+.hero{background:linear-gradient(135deg,#0A5958 0%,#0E7C7B 60%,#2FA6A0 100%);padding:34px 40px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-sub{font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;color:#fff;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chips a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.chips a.on{background:#fff;color:#0A5958}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.wrap>*{min-width:0}
+.src{background:var(--s);border:1.5px dashed var(--b);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:11.5px;color:var(--t2);line-height:1.7}
+.src h3{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:6px}
+.src span{display:inline-block;background:var(--s2);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0}
+.src em{font-style:normal;color:var(--t3)}
+.sec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:26px}
+.sec-card{background:var(--s);border-radius:14px;border:1.5px solid var(--b);overflow:hidden}
+.sec-head{background:var(--Clt);padding:14px 16px 10px;border-bottom:2px solid var(--C)}
+.sec-num{font-size:10px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:3px}
+.sec-name{font-size:16px;font-weight:900;color:var(--Cdk);line-height:1.25}
+.sec-en{font-size:10px;color:var(--t3);font-weight:600;margin-top:2px}
+.sec-body{padding:14px 16px}
+.item{margin-bottom:12px}
+.item-title{font-size:12.5px;font-weight:800;color:var(--C);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.item-title::before{content:'▸';font-size:10px}
+.item-desc{font-size:12px;color:var(--t2);line-height:1.6}
+.item-desc b{color:var(--t)}
+.tag{display:inline-block;background:var(--Clt);color:var(--Cdk);font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:10px;margin:3px 2px 0 0}
+.risk-strip{background:var(--s);border:1.5px solid var(--b);border-radius:12px;padding:18px 22px;margin-bottom:24px}
+.risk-strip h3{font-size:12px;font-weight:800;color:var(--C);letter-spacing:1px;margin-bottom:12px}
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.rsk{background:var(--s2);border-radius:8px;padding:10px 12px;border-left:3px solid var(--C)}
+.rsk-name{font-size:12.5px;font-weight:900;color:var(--Cdk);margin-bottom:3px}
+.rsk-sub{font-size:10px;font-weight:700;color:var(--C);margin-bottom:3px}
+.rsk-desc{font-size:11px;color:var(--t2);line-height:1.5}
+.exam-box{background:var(--Alt);border:2px solid var(--A);border-radius:12px;padding:18px 22px}
+.exam-box h3{font-size:12px;font-weight:800;color:var(--A);letter-spacing:1px;margin-bottom:10px}
+.exam-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.exam-item{font-size:12px;color:var(--t2);line-height:1.55;padding-left:14px;position:relative}
+.exam-item::before{content:'★';position:absolute;left:0;color:var(--A);font-size:10px}
+@media(max-width:860px){.sec-grid{grid-template-columns:1fr}.exam-list{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding:26px 20px 20px}.hero-title{font-size:24px}.wrap{padding:22px 14px 80px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sub">資策會 AI 人機協作架構師・層面 3・重點筆記</div>
+  <div class="hero-title">人機協作設計</div>
+  <div class="hero-desc">配分最高的層面：自動化分階段設定、交接與異常處理、人類監督、適當信任，以及控制權與責任的對齊。</div>
+  <div class="hero-badge">配分 30%　｜　Human-AI Collaboration Design</div>
+  <div class="chips"><a href="s4-ch3-notes.html" class=on>重點筆記</a><a href="s4-ch3-terms.html">名詞解釋</a><a href="s4-ch3-cases.html">案例分析</a><a href="../slides/ipas-slides/s4-ch3.html">▶ 動畫簡報</a><a href="ai-hca-architect.html">考試總覽</a></div>
+</div>
+
+<div class="wrap">
+<div class="sec-grid">
+<div class="sec-card"><div class="sec-head"><div class="sec-num">3.1</div><div class="sec-name">人機角色配置與協作模式</div><div class="sec-en">Roles &amp; Collaboration Modes</div></div><div class="sec-body">
+<div class="item"><div class="item-title">自動化的四種類型</div><div class="item-desc">Parasuraman、Sheridan 與 Wickens（2000）：<b>資訊取得 → 資訊分析 → 決策選擇 → 行動執行</b>。同一系統的四段可以設定不同的自動化程度。</div><div><span class="tag">樣題 8</span></div></div>
+<div class="item"><div class="item-title">自動化層級</div><div class="item-desc">從完全人工到完全自動的連續光譜（常見為 10 級）。模型的主要評估準則是<b>對人的影響</b>：心智負荷、情境覺察、自滿、技能退化；次要準則是可靠度與決策後果成本。</div><div><span class="tag">LOA</span></div></div>
+<div class="item"><div class="item-title">HCAI 二維框架</div><div class="item-desc">Shneiderman：自動化程度與人類控制程度是<b>兩個獨立維度</b>，目標是「高自動化 ＋ 高人類控制」，避免過度自動化或過度人工。</div><div><span class="tag">Human-Centered AI</span></div></div>
+<div class="item"><div class="item-title">AI 是關係產生的能力</div><div class="item-desc">Stelmaszak 等（2026）：多個 AI 與多位人員串成的工作系統，能力在整體中出現，要看整個系統而不是單一工具。</div><div><span class="tag">樣題 11</span></div></div>
+<div class="item"><div class="item-title">互補觀而非替代觀</div><div class="item-desc">Tsai 等（2025）：人與機器人互補協作，能把人力資本轉成較難被模仿的資源；純替代容易被競爭者複製。</div><div><span class="tag">Tsai 2025</span></div></div>
+</div></div>
+<div class="sec-card"><div class="sec-head"><div class="sec-num">3.2</div><div class="sec-name">交接、人工介入與異常處理</div><div class="sec-en">Handoffs &amp; Exceptions</div></div><div class="sec-body">
+<div class="item"><div class="item-title">保留回看原始資料</div><div class="item-desc">AI 在資訊取得階段過濾資料時，負責判斷的人要能看到被濾掉的資料，否則漏報無從發現。</div><div><span class="tag">樣題 9</span></div></div>
+<div class="item"><div class="item-title">異常分流</div><div class="item-desc">缺資料、低信心、超出授權、設備故障是不同的異常，應走不同處置路徑與負責人，不要全部「轉人工」。</div></div>
+<div class="item"><div class="item-title">人工介入點</div><div class="item-desc">人工複核要放在<b>不可撤回的動作之前</b>（送出、放款、簽約），事後抽查無法撤回已造成的結果。</div></div>
+<div class="item"><div class="item-title">EU AI Act 第 14 條</div><div class="item-desc">高風險 AI 必須讓監督者能：(a) 理解能力與限制並監控異常；(b) 察覺自動化偏誤；(c) 正確解讀輸出；(d) 決定不用、忽略、覆寫或反轉輸出；(e) 介入或以停止鈕讓系統進入安全狀態。</div><div><span class="tag">人類監督</span></div></div>
+<div class="item"><div class="item-title">雙人驗證</div><div class="item-desc">第 14 條第 5 項：特定生物辨識系統的識別結果，須由至少兩名具能力與授權的人分別確認後才能據以行動。</div></div>
+<div class="item"><div class="item-title">反覆覆寫是診斷訊號</div><div class="item-desc">Glaser 等（2026）：一致、有理由且結果良好的覆寫，可能代表 AI 的標準或權限與現場失配。</div><div><span class="tag">樣題 12</span></div></div>
+</div></div>
+<div class="sec-card"><div class="sec-head"><div class="sec-num">3.3</div><div class="sec-name">決策權、適當信任與責任</div><div class="sec-en">Authority, Trust &amp; Accountability</div></div><div class="sec-body">
+<div class="item"><div class="item-title">適當信任</div><div class="item-desc">Lee 與 See（2004）：信任是「在不確定與易受傷害的情境下，相信代理能幫助達成目標」的態度。目標是<b>校準</b>：信任程度與實際能力相符。</div><div><span class="tag">Calibration</span></div></div>
+<div class="item"><div class="item-title">信任的三個面向</div><div class="item-desc"><b>校準</b>（整體是否相符）、<b>解析度</b>（能否分辨 AI 何時可靠、何時不可靠）、<b>特定性</b>（針對特定功能或情境的信任）。</div><div><span class="tag">Resolution</span><span class="tag">Specificity</span></div></div>
+<div class="item"><div class="item-title">誤用與棄用</div><div class="item-desc">過度信任導致<b>誤用</b>（misuse），信任不足導致<b>棄用</b>（disuse）。信任依據 AI 的績效、過程與目的形成。</div></div>
+<div class="item"><div class="item-title">建議呈現的時機</div><div class="item-desc">Yin 等（2025）：先讓人依原始資訊形成判斷，再看 AI 建議（ex-post），比先看 AI 更能降低錨定。</div><div><span class="tag">樣題 10</span></div></div>
+<div class="item"><div class="item-title">控制與問責對齊</div><div class="item-desc">Grote、Parker 與 Crowston（2026）：控制讓人有能力、問責讓人有動機；<b>有責無權</b>造成壓力與避險，<b>有權無責</b>造成自利與風險轉嫁。</div><div><span class="tag">樣題 13 延伸</span></div></div>
+<div class="item"><div class="item-title">依自主程度選機制</div><div class="item-desc">低自主：人在迴路、可解釋、可覆寫。中自主：凍結模型、用較簡單的演算法。高自主：運作包絡、紅隊測試、沙盒，並由高層承擔問責。</div></div>
+</div></div>
+</div>
+<div class="risk-strip"><h3>Amershi 等（2019）：18 條人機互動準則（依互動時機分四組）</h3><div class="risk-grid">
+<div class="rsk"><div class="rsk-name">一開始</div><div class="rsk-sub">G1–G2</div><div class="rsk-desc">說清楚系統能做什麼，以及做得多好。</div></div>
+<div class="rsk"><div class="rsk-name">互動中</div><div class="rsk-sub">G3–G6</div><div class="rsk-desc">依情境決定時機、顯示相關資訊、符合社會規範、避免偏見。</div></div>
+<div class="rsk"><div class="rsk-name">出錯時</div><div class="rsk-sub">G7–G11</div><div class="rsk-desc">容易叫出、容易忽略、容易修正，範圍有疑問時縮小服務，並說明為什麼這樣做。</div></div>
+<div class="rsk"><div class="rsk-name">長期使用</div><div class="rsk-sub">G12–G18</div><div class="rsk-desc">記住近期互動、從使用者行為學習、謹慎更新、鼓勵回饋、說明行為後果、提供全域控制、通知變更。</div></div>
+</div></div>
+<div class="exam-box"><h3>⭐ 考試重點</h3><div class="exam-list"><div class="exam-item">自動化分四階段設定：資訊取得、分析、決策、行動</div><div class="exam-item">AI 過濾資訊時，人要能回看被濾掉的原始資料</div><div class="exam-item">異常要分類處置，不全部轉人工</div><div class="exam-item">人工複核放在不可撤回的動作之前</div><div class="exam-item">先讓人形成判斷，再看 AI 建議，可降低錨定</div><div class="exam-item">反覆一致的覆寫是系統失配的訊號，不一定是違規</div><div class="exam-item">人按最後確認鍵，不等於決策自主</div><div class="exam-item">要負責的人必須擁有相應的控制權</div></div></div>
+<div class="src"><h3>📚 資料來源與閱讀範圍</h3><span>Parasuraman 等（2000） <em>（摘要與公開版本）</em></span><span>Wickens 等（2022） <em>（教科書，依公開簡介）</em></span><span>Stelmaszak 等（2026） <em>（摘要與作者說明）</em></span><span>Tsai 等（2025） <em>（摘要與新聞稿）</em></span><span>EU AI Act 第 14 條 <em>（全文）</em></span><span>Amershi 等（2019） <em>（摘要與官方說明）</em></span><span>Grote 等（2026） <em>（作者存檔全文）</em></span><span>Lee 與 See（2004） <em>（摘要與公開版本）</em></span><span>Shneiderman（2022） <em>（作者公開論文）</em></span><div style="margin-top:6px">標示「僅摘要」或「依公開簡介」的資料，內容依摘要與公開說明整理，未讀到全文細節；數字以原始文獻為準。</div></div>
+</div>
+<a href="./" class="ipas-back" aria-label="回到目錄">☰ 目錄</a><style>.ipas-back{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:700 13px/1 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:#1F3A5F;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ipas-back:hover{background:#2C5282}.ipas-back:focus-visible{outline:3px solid #F6AD55;outline-offset:2px}</style>
+</body>
+</html>

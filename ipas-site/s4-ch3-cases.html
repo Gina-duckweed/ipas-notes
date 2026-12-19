@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資策會 層面3｜人機協作設計 案例分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --C:#0E7C7B;--Clt:#E0F4F3;--Cdk:#0A5958;
+  --A:#D4920A;--Alt:#FFF8E1;--R:#C0392B;--Rlt:#FDECEA;--G:#3A9A6E;--Glt:#E6F5EC;
+  --bg:#F3FAF9;--s:#FFFFFF;--s2:#E8F5F4;--b:#B8E0DD;--card:#FFFFFF;
+  --t:#0B2E2D;--t2:#1F4A48;--t3:#4A7472;
+  --font:'Nunito','Noto Sans TC',sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#08201F;--s:#0D2C2B;--s2:#123837;--b:#1F5452;--card:#0D2C2B;
+  --t:#D3F0EE;--t2:#A6D3D0;--t3:#7AAFAB;--Clt:#123837;--Cdk:#7FD6D3;--Alt:#2A2000;--Rlt:#2A1010;--Glt:#10291C;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--font);min-height:100vh}
+.hero{background:linear-gradient(135deg,#0A5958 0%,#0E7C7B 60%,#2FA6A0 100%);padding:34px 40px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-sub{font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;color:#fff;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chips a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.chips a.on{background:#fff;color:#0A5958}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.wrap>*{min-width:0}
+.src{background:var(--s);border:1.5px dashed var(--b);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:11.5px;color:var(--t2);line-height:1.7}
+.src h3{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:6px}
+.src span{display:inline-block;background:var(--s2);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0}
+.src em{font-style:normal;color:var(--t3)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.toc a{font-size:12px;font-weight:800;color:var(--Cdk);background:var(--Clt);border-radius:999px;padding:5px 12px;text-decoration:none}
+.case{background:var(--s);border:1.5px solid var(--b);border-radius:14px;margin-bottom:22px;overflow:hidden;scroll-margin-top:10px}
+.case-head{background:var(--Clt);padding:14px 18px;border-bottom:2px solid var(--C)}
+.case-no{font-size:10.5px;font-weight:800;color:var(--C);letter-spacing:1px}
+.case-title{font-size:18px;font-weight:900;color:var(--Cdk);margin:3px 0 6px;line-height:1.3}
+.badge{display:inline-block;font-size:10px;font-weight:800;border-radius:10px;padding:2px 8px;margin-right:6px;background:var(--C);color:#fff}
+.badge.alt{background:transparent;color:var(--t3);border:1px solid var(--b)}
+.case-body{padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.blk{min-width:0}
+.blk h4{font-size:11.5px;font-weight:800;color:var(--C);letter-spacing:1px;margin-bottom:6px}
+.blk p,.blk li{font-size:12.5px;color:var(--t2);line-height:1.65}
+.blk ul{padding-left:18px}
+.full{grid-column:1/-1}
+.q{background:var(--s2);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;color:var(--t)}
+.trap{background:var(--Rlt);border-left:4px solid var(--R);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--t2);line-height:1.6}
+.trap b{color:var(--R)}
+.chk{border:2px solid var(--A);background:var(--Alt);border-radius:12px;padding:14px}
+.chk .stem{font-size:13px;font-weight:800;color:var(--t);margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:12.5px;color:var(--t);background:var(--s);border:1.5px solid var(--b);border-radius:9px;padding:8px 12px;margin-bottom:7px;cursor:pointer;line-height:1.5}
+.opt:hover{border-color:var(--C)}
+.opt.ok{background:var(--Glt);border-color:var(--G)}
+.opt.no{background:var(--Rlt);border-color:var(--R)}
+.exp{display:none;font-size:12.5px;color:var(--t2);line-height:1.6;margin-top:4px}
+.exp.show{display:block}
+.score{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;font-size:12.5px;font-weight:800;color:var(--Cdk)}
+@media(max-width:760px){.case-body{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding:26px 20px 20px}.hero-title{font-size:24px}.wrap{padding:22px 14px 80px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sub">資策會 AI 人機協作架構師・層面 3・案例分析</div>
+  <div class="hero-title">人機協作設計 — 5 個案例</div>
+  <div class="hero-desc">每個案例依「背景 → 問題 → 分析 → 建議做法 → 常見誤答」整理，最後附一題小測驗。</div>
+  <div class="hero-badge">配分 30%　｜　Human-AI Collaboration Design</div>
+  <div class="chips"><a href="s4-ch3-notes.html">重點筆記</a><a href="s4-ch3-terms.html">名詞解釋</a><a href="s4-ch3-cases.html" class=on>案例分析</a><a href="../slides/ipas-slides/s4-ch3.html">▶ 動畫簡報</a><a href="ai-hca-architect.html">考試總覽</a></div>
+</div>
+
+<div class="wrap"><div class="score" id="score"></div><div class="toc"><a href="#c1">案例 1</a><a href="#c2">案例 2</a><a href="#c3">案例 3</a><a href="#c4">案例 4</a><a href="#c5">案例 5</a></div>
+<div class="case" id="c1"><div class="case-head"><div class="case-no">案例 1</div><div class="case-title">招聘 AI 的人類監督設計</div><span class="badge">法規應用</span><span class="badge alt">EU AI Act 第 14 條</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>一家跨國企業在歐盟使用 AI 初篩履歷。招聘屬於歐盟 AI 法的高風險用途，HR 人員負責最後決定。</p></div>
+<div class="blk full"><div class="q">❓ 系統要具備哪些設計，HR 的監督才算「有效」？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>(a) HR 要知道系統的能力與限制，並能監控異常（例如某學校的錄取率突然下降）。</li><li>(b) 介面要提醒自動化偏誤，避免看到高分就直接錄取。</li><li>(c)(d) HR 能正確解讀分數意義，並可忽略、覆寫或反轉結果。</li><li>(e) 發現系統異常時能暫停使用，回到人工流程。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>提供能力與限制說明，並訓練監督人員。</li><li>介面同時顯示分數、主要依據與可查看的原始履歷。</li><li>建立覆寫紀錄與暫停機制。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「最後由人按下錄取鍵，就符合人類監督」——沒有理解、解讀與覆寫能力，只是形式上的監督。</div></div>
+<div class="blk full"><div class="chk" data-a="1"><div class="stem">小測驗：EU AI Act 第 14 條要求監督者能做的事，不包括哪一項？</div><button class="opt">A. 決定不使用或覆寫輸出</button><button class="opt">B. 自行修改模型的訓練程式碼</button><button class="opt">C. 介入或停止系統</button><button class="opt">D. 察覺自動化偏誤</button><div class="exp"><b>解析：</b>正解是 B。第 14 條要求理解、監控、解讀、覆寫與停止，不要求監督者修改程式。</div></div></div>
+</div></div>
+<div class="case" id="c2"><div class="case-head"><div class="case-no">案例 2</div><div class="case-title">同一套巡檢系統，四段不同的自動化程度</div><span class="badge">情境改編</span><span class="badge alt">Parasuraman 等（2000）</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>電力公司的設備巡檢有四段：感測資料蒐集、異常分析、維修決策、派工執行。感測與分析已驗證可靠，維修決策牽涉停電範圍與安全。</p></div>
+<div class="blk full"><div class="q">❓ 主管問「這個流程要自動化幾成？」該怎麼回答？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>自動化不是單一百分比，而是四種類型各自的程度。</li><li>資訊取得與分析：可靠度高、可撤回，可提高自動化。</li><li>決策選擇：後果高，AI 提供選項，由人決定。</li><li>行動執行：依情境調整，可由人確認後自動派工。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>四段分別設定自動化層級。</li><li>以心智負荷、情境覺察、自滿與技能退化評估設計。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「四段平均可靠度 75%，就讓 AI 處理 75% 的案件」——忽略各段後果差異。</div></div>
+<div class="blk full"><div class="chk" data-a="0"><div class="stem">小測驗：Parasuraman 等提出的自動化四種類型，正確順序是？</div><button class="opt">A. 資訊取得→資訊分析→決策選擇→行動執行</button><button class="opt">B. 決策→分析→取得→行動</button><button class="opt">C. 行動→決策→分析→取得</button><button class="opt">D. 分析→取得→行動→決策</button><div class="exp"><b>解析：</b>正解是 A。依人類資訊處理階段排列。</div></div></div>
+</div></div>
+<div class="case" id="c3"><div class="case-head"><div class="case-no">案例 3</div><div class="case-title">準確率 96%，為什麼還會出事？</div><span class="badge">情境改編</span><span class="badge alt">Lee 與 See（2004）</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>工廠排程 AI 一年來準確率穩定在 96%。排程人員越來越信任，幾乎不檢查就採用，連原料短缺等罕見情境下的錯誤建議也照單全收。</p></div>
+<div class="blk full"><div class="q">❓ 如何建立「適當信任」？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>整體校準看似良好，但解析度不足：人員分不出 AI 在哪些情境不可靠。</li><li>高可靠度容易造成自滿與誤用。</li><li>問題不在信任太高，而在信任沒有依情境區分。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>介面顯示信心程度與已知弱點情境。</li><li>罕見條件出現時提示重點檢查。</li><li>定期回顧 AI 出錯的情境類型，更新弱點清單。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「故意在建議中插入錯誤，測試員工有沒有在看」——破壞信任且有營運風險。</div></div>
+<div class="blk full"><div class="chk" data-a="2"><div class="stem">小測驗：使用者能分辨 AI 何時可靠、何時不可靠，對應 Lee 與 See 的哪個概念？</div><button class="opt">A. 演算法厭惡</button><button class="opt">B. 校準</button><button class="opt">C. 解析度</button><button class="opt">D. 同質化</button><div class="exp"><b>解析：</b>正解是 C。解析度指信任能隨 AI 實際能力的變化而區分。</div></div></div>
+</div></div>
+<div class="case" id="c4"><div class="case-head"><div class="case-no">案例 4</div><div class="case-title">出錯時，誰該負責？</div><span class="badge">情境改編</span><span class="badge alt">Grote、Parker 與 Crowston（2026）</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>醫院用 AI 排定手術優先順序。資訊室維護 AI，臨床主任負責最終排序，卻看不到也無法調整權重。出錯時兩邊互相推責。</p></div>
+<div class="blk full"><div class="q">❓ 問題的結構是什麼？如何改善？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>臨床主任「有責無權」：要負責，卻無法理解或影響系統。</li><li>資訊室「有權無責」：能調整系統，卻不對臨床結果負責。</li><li>開發與使用相互依賴，形成多手問題。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>讓要負責的人能看懂、調整或否決關鍵設定。</li><li>雙方以整合式協商重新分配控制與責任，並書面化。</li><li>建立共同的風險責任規範與資訊分享機制。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「把責任全部歸給最後簽核的人」——他沒有相應的控制能力。</div></div>
+<div class="blk full"><div class="chk" data-a="3"><div class="stem">小測驗：Grote 等指出「有責無權」會造成什麼結果？</div><button class="opt">A. 演算法厭惡消失</button><button class="opt">B. 自利與風險轉嫁</button><button class="opt">C. 多手問題消失</button><button class="opt">D. 壓力與過度避險</button><div class="exp"><b>解析：</b>正解是 D。有責無權造成壓力與避險；有權無責才造成自利與風險轉嫁。</div></div></div>
+</div></div>
+<div class="case" id="c5"><div class="case-head"><div class="case-no">案例 5</div><div class="case-title">用 18 準則檢查一個 AI 功能</div><span class="badge">情境改編</span><span class="badge alt">Amershi 等（2019）</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>一套郵件 AI 會自動把信件分類到「待辦」。使用者抱怨：不知道它為何這樣分、分錯了很難改、更新後行為突然改變。</p></div>
+<div class="blk full"><div class="q">❓ 對照 18 準則，問題出在哪幾條？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>不知道為何這樣分：違反 G11「說明系統為何這樣做」。</li><li>分錯很難改：違反 G9「容易修正」。</li><li>更新後行為突變：違反 G18「通知變更」與 G14「謹慎更新」。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>在分類旁顯示主要依據。</li><li>提供一鍵移回與「以後不要這樣分」的回饋。</li><li>更新前通知使用者，並逐步推出。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「只要準確率夠高，使用者就不需要解釋與控制」——出錯時的體驗決定信任。</div></div>
+<div class="blk full"><div class="chk" data-a="3"><div class="stem">小測驗：Amershi 等的 18 準則依什麼分成四組？</div><button class="opt">A. 技術類型</button><button class="opt">B. 產業別</button><button class="opt">C. 組織層級</button><button class="opt">D. 互動時機</button><div class="exp"><b>解析：</b>正解是 D。一開始、互動中、出錯時、長期使用。</div></div></div>
+</div></div>
+<div class="src" style="margin-top:0"><h3>📝 案例類型說明</h3>「文獻實證」案例的數據出自所列研究；「情境改編」「法規應用」案例是依文獻觀念改寫的教學情境，公司與數字為示意。</div>
+<div class="src"><h3>📚 資料來源與閱讀範圍</h3><span>Parasuraman 等（2000） <em>（摘要與公開版本）</em></span><span>Wickens 等（2022） <em>（教科書，依公開簡介）</em></span><span>Stelmaszak 等（2026） <em>（摘要與作者說明）</em></span><span>Tsai 等（2025） <em>（摘要與新聞稿）</em></span><span>EU AI Act 第 14 條 <em>（全文）</em></span><span>Amershi 等（2019） <em>（摘要與官方說明）</em></span><span>Grote 等（2026） <em>（作者存檔全文）</em></span><span>Lee 與 See（2004） <em>（摘要與公開版本）</em></span><span>Shneiderman（2022） <em>（作者公開論文）</em></span><div style="margin-top:6px">標示「僅摘要」或「依公開簡介」的資料，內容依摘要與公開說明整理，未讀到全文細節；數字以原始文獻為準。</div></div>
+</div>
+<script>
+(function(){let done=0,ok=0;const tot=document.querySelectorAll('.chk').length,sc=document.getElementById('score');
+function upd(){sc.textContent='小測驗：已作答 '+done+' / '+tot+'　答對 '+ok}upd();
+document.querySelectorAll('.chk').forEach(c=>{const a=+c.dataset.a;c.querySelectorAll('.opt').forEach((b,i)=>b.addEventListener('click',()=>{if(c.dataset.d)return;c.dataset.d=1;done++;if(i===a)ok++;
+c.querySelectorAll('.opt').forEach((x,j)=>{if(j===a)x.classList.add('ok');else if(j===i)x.classList.add('no')});c.querySelector('.exp').classList.add('show');upd()}))})})();
+</script>
+<a href="./" class="ipas-back" aria-label="回到目錄">☰ 目錄</a><style>.ipas-back{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:700 13px/1 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:#1F3A5F;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ipas-back:hover{background:#2C5282}.ipas-back:focus-visible{outline:3px solid #F6AD55;outline-offset:2px}</style>
+</body>
+</html>

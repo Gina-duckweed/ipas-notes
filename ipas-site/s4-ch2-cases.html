@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資策會 層面2｜工作流程與任務設計 案例分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --C:#0E7C7B;--Clt:#E0F4F3;--Cdk:#0A5958;
+  --A:#D4920A;--Alt:#FFF8E1;--R:#C0392B;--Rlt:#FDECEA;--G:#3A9A6E;--Glt:#E6F5EC;
+  --bg:#F3FAF9;--s:#FFFFFF;--s2:#E8F5F4;--b:#B8E0DD;--card:#FFFFFF;
+  --t:#0B2E2D;--t2:#1F4A48;--t3:#4A7472;
+  --font:'Nunito','Noto Sans TC',sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#08201F;--s:#0D2C2B;--s2:#123837;--b:#1F5452;--card:#0D2C2B;
+  --t:#D3F0EE;--t2:#A6D3D0;--t3:#7AAFAB;--Clt:#123837;--Cdk:#7FD6D3;--Alt:#2A2000;--Rlt:#2A1010;--Glt:#10291C;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--font);min-height:100vh}
+.hero{background:linear-gradient(135deg,#0A5958 0%,#0E7C7B 60%,#2FA6A0 100%);padding:34px 40px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-sub{font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;color:#fff;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chips a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.chips a.on{background:#fff;color:#0A5958}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.wrap>*{min-width:0}
+.src{background:var(--s);border:1.5px dashed var(--b);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:11.5px;color:var(--t2);line-height:1.7}
+.src h3{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:6px}
+.src span{display:inline-block;background:var(--s2);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0}
+.src em{font-style:normal;color:var(--t3)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.toc a{font-size:12px;font-weight:800;color:var(--Cdk);background:var(--Clt);border-radius:999px;padding:5px 12px;text-decoration:none}
+.case{background:var(--s);border:1.5px solid var(--b);border-radius:14px;margin-bottom:22px;overflow:hidden;scroll-margin-top:10px}
+.case-head{background:var(--Clt);padding:14px 18px;border-bottom:2px solid var(--C)}
+.case-no{font-size:10.5px;font-weight:800;color:var(--C);letter-spacing:1px}
+.case-title{font-size:18px;font-weight:900;color:var(--Cdk);margin:3px 0 6px;line-height:1.3}
+.badge{display:inline-block;font-size:10px;font-weight:800;border-radius:10px;padding:2px 8px;margin-right:6px;background:var(--C);color:#fff}
+.badge.alt{background:transparent;color:var(--t3);border:1px solid var(--b)}
+.case-body{padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.blk{min-width:0}
+.blk h4{font-size:11.5px;font-weight:800;color:var(--C);letter-spacing:1px;margin-bottom:6px}
+.blk p,.blk li{font-size:12.5px;color:var(--t2);line-height:1.65}
+.blk ul{padding-left:18px}
+.full{grid-column:1/-1}
+.q{background:var(--s2);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;color:var(--t)}
+.trap{background:var(--Rlt);border-left:4px solid var(--R);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--t2);line-height:1.6}
+.trap b{color:var(--R)}
+.chk{border:2px solid var(--A);background:var(--Alt);border-radius:12px;padding:14px}
+.chk .stem{font-size:13px;font-weight:800;color:var(--t);margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:12.5px;color:var(--t);background:var(--s);border:1.5px solid var(--b);border-radius:9px;padding:8px 12px;margin-bottom:7px;cursor:pointer;line-height:1.5}
+.opt:hover{border-color:var(--C)}
+.opt.ok{background:var(--Glt);border-color:var(--G)}
+.opt.no{background:var(--Rlt);border-color:var(--R)}
+.exp{display:none;font-size:12.5px;color:var(--t2);line-height:1.6;margin-top:4px}
+.exp.show{display:block}
+.score{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;font-size:12.5px;font-weight:800;color:var(--Cdk)}
+@media(max-width:760px){.case-body{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding:26px 20px 20px}.hero-title{font-size:24px}.wrap{padding:22px 14px 80px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sub">資策會 AI 人機協作架構師・層面 2・案例分析</div>
+  <div class="hero-title">工作流程與任務設計 — 4 個案例</div>
+  <div class="hero-desc">每個案例依「背景 → 問題 → 分析 → 建議做法 → 常見誤答」整理，最後附一題小測驗。</div>
+  <div class="hero-badge">配分 20%　｜　Workflow &amp; Task Design</div>
+  <div class="chips"><a href="s4-ch2-notes.html">重點筆記</a><a href="s4-ch2-terms.html">名詞解釋</a><a href="s4-ch2-cases.html" class=on>案例分析</a><a href="../slides/ipas-slides/s4-ch2.html">▶ 動畫簡報</a><a href="ai-hca-architect.html">考試總覽</a></div>
+</div>
+
+<div class="wrap"><div class="score" id="score"></div><div class="toc"><a href="#c1">案例 1</a><a href="#c2">案例 2</a><a href="#c3">案例 3</a><a href="#c4">案例 4</a></div>
+<div class="case" id="c1"><div class="case-head"><div class="case-no">案例 1</div><div class="case-title">9 天的流程，只有 6 小時在做事</div><span class="badge">情境改編</span><span class="badge alt">Dumas 等（2018）流程分析方法</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>保險公司新契約流程平均 9 天（約 216 小時），實際作業時間只有 6 小時。四成案件在核保時才發現缺件，退回業務補件後重新排隊。</p></div>
+<div class="blk full"><div class="q">❓ 主管想用 AI 加速，該從哪裡下手？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>週期時間效率 ＝ 6 ÷ 216 ≈ 2.8%，絕大多數時間耗在等待。</li><li>四成案件進入「核保→退件→補件→重排」的重工迴圈。</li><li>加快核保閱讀速度，只能壓縮 6 小時中的一小段。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>把核保常要的資訊提前到受理階段檢查。</li><li>用 AI 在送件當下標出缺件，切斷重工迴圈。</li><li>以週期時間與退件率當成效指標。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「用 AI 讓核保人員讀得更快」——作業時間只占 2.8%，不是瓶頸。</div></div>
+<div class="blk full"><div class="chk" data-a="3"><div class="stem">小測驗：流程總時長 9 天、作業時間 6 小時。週期時間效率約為多少？</div><button class="opt">A. 約 67%</button><button class="opt">B. 約 150%</button><button class="opt">C. 約 28%</button><button class="opt">D. 約 2.8%</button><div class="exp"><b>解析：</b>正解是 D。6 ÷ 216 ≈ 0.028。</div></div></div>
+</div></div>
+<div class="case" id="c2"><div class="case-head"><div class="case-no">案例 2</div><div class="case-title">SOP 沒寫的那通電話</div><span class="badge">情境改編</span><span class="badge alt">Dumas 等（2018）流程發現</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>銀行房貸審核 SOP 寫了 7 個步驟。訪談與觀察發現，審核員都會先打電話向代書確認產權，這一步不在 SOP 裡，卻是延遲主因。</p></div>
+<div class="blk full"><div class="q">❓ 設計 AI 輔助流程時，應以哪個版本為準？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>SOP 是「應該怎麼做」，觀察到的是「實際怎麼做」。</li><li>沒寫進 SOP 的工作可能是瓶頸，也可能是必要的風險控制。</li><li>直接依 SOP 設計 AI，會複製文件與現實的落差。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>用觀察、系統紀錄與訪談建立真實的現況模型。</li><li>判斷那通電話的目的，再決定要保留、數位化或移到前段。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「要求審核員停止打電話、回到 SOP」——可能拿掉重要的確認步驟。</div></div>
+<div class="blk full"><div class="chk" data-a="1"><div class="stem">小測驗：流程發現時發現 SOP 與實際作業不同，最適合的做法是？</div><button class="opt">A. 要求員工遵守 SOP</button><button class="opt">B. 用觀察與紀錄補足真實流程</button><button class="opt">C. 請 AI 讀 SOP 畫流程圖</button><button class="opt">D. 以 SOP 為準</button><div class="exp"><b>解析：</b>正解是 B。流程發現要建立真實的現況模型。</div></div></div>
+</div></div>
+<div class="case" id="c3"><div class="case-head"><div class="case-no">案例 3</div><div class="case-title">兩種「複雜」，兩種協調</div><span class="badge">情境改編</span><span class="badge alt">Van de Ven 等（1976）</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>家電廠有兩類工作都被稱為複雜：新產品故障診斷，每件都不同但一人可完成；訂單變更，內容固定但需要四個單位反覆交換資料。</p></div>
+<div class="blk full"><div class="q">❓ 可以用同一套 AI 方案處理嗎？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>故障診斷：任務不確定性高、相互依賴低，需要的是判斷支援。</li><li>訂單變更：不確定性低、互惠式依賴高，需要的是資訊共享與協調。</li><li>同一個「複雜」標籤，背後的協調需求完全不同。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>故障診斷：AI 提供相似案例與排查建議，由工程師判斷。</li><li>訂單變更：建立共享資料平台與自動通知，減少來回確認。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「兩類都複雜，用同一套方案最省事」——會錯配協調機制。</div></div>
+<div class="blk full"><div class="chk" data-a="0"><div class="stem">小測驗：訂單變更內容固定，但四個單位需要反覆交換資料。主要的協調需求來自？</div><button class="opt">A. 任務相互依賴</button><button class="opt">B. 人員技能不足</button><button class="opt">C. 任務量太少</button><button class="opt">D. 任務不確定性</button><div class="exp"><b>解析：</b>正解是 A。內容固定但頻繁交換資料，是相互依賴高。</div></div></div>
+</div></div>
+<div class="case" id="c4"><div class="case-head"><div class="case-no">案例 4</div><div class="case-title">自動化之後，工作變得更難熬</div><span class="badge">情境改編</span><span class="badge alt">Parker 與 Grote（2022）</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>倉儲導入 AI 派工後，揀貨員只能照系統指定的路線與速度作業，無法調整順序，也很少與同事交談。效率提升，但請假與離職率上升。</p></div>
+<div class="blk full"><div class="q">❓ 問題出在技術，還是工作設計？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>技術效果取決於工作設計選擇：自主性、技能運用與人際連結都被削弱。</li><li>違反聯合最佳化原則：只最佳化技術系統。</li><li>以 SMART 檢查：缺少自主（Agency）與連結（Relational），負荷也偏高。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>保留揀貨員在一定範圍內調整順序的權限。</li><li>設計團隊式的區域分工與交接時間。</li><li>把工作設計納入下一次系統採購與調整的需求。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「加強教育訓練讓員工適應系統」——只做員工端，不處理工作設計本身。</div></div>
+<div class="blk full"><div class="chk" data-a="0"><div class="stem">小測驗：Parker 與 Grote 主張導入技術時最應該同時做的是？</div><button class="opt">A. 同時設計工作（聯合最佳化）</button><button class="opt">B. 提高績效獎金</button><button class="opt">C. 延後導入</button><button class="opt">D. 只訓練員工使用系統</button><div class="exp"><b>解析：</b>正解是 A。社會技術觀點強調技術與工作設計聯合最佳化。</div></div></div>
+</div></div>
+<div class="src" style="margin-top:0"><h3>📝 案例類型說明</h3>「文獻實證」案例的數據出自所列研究；「情境改編」「法規應用」案例是依文獻觀念改寫的教學情境，公司與數字為示意。</div>
+<div class="src"><h3>📚 資料來源與閱讀範圍</h3><span>Dumas 等（2018） <em>（教科書，依目錄與公開簡介）</em></span><span>Van de Ven 等（1976） <em>（僅書目與二手整理）</em></span><span>Parker 與 Grote（2022） <em>（摘要與作者存檔版）</em></span><span>Parker 等編（2025） <em>（專書，依公開簡介）</em></span><span>Stelmaszak 等（2026） <em>（摘要與作者說明（開放取用））</em></span><div style="margin-top:6px">標示「僅摘要」或「依公開簡介」的資料，內容依摘要與公開說明整理，未讀到全文細節；數字以原始文獻為準。</div></div>
+</div>
+<script>
+(function(){let done=0,ok=0;const tot=document.querySelectorAll('.chk').length,sc=document.getElementById('score');
+function upd(){sc.textContent='小測驗：已作答 '+done+' / '+tot+'　答對 '+ok}upd();
+document.querySelectorAll('.chk').forEach(c=>{const a=+c.dataset.a;c.querySelectorAll('.opt').forEach((b,i)=>b.addEventListener('click',()=>{if(c.dataset.d)return;c.dataset.d=1;done++;if(i===a)ok++;
+c.querySelectorAll('.opt').forEach((x,j)=>{if(j===a)x.classList.add('ok');else if(j===i)x.classList.add('no')});c.querySelector('.exp').classList.add('show');upd()}))})})();
+</script>
+<a href="./" class="ipas-back" aria-label="回到目錄">☰ 目錄</a><style>.ipas-back{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:700 13px/1 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:#1F3A5F;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ipas-back:hover{background:#2C5282}.ipas-back:focus-visible{outline:3px solid #F6AD55;outline-offset:2px}</style>
+</body>
+</html>

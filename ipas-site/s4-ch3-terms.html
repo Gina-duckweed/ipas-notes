@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資策會 層面3｜人機協作設計 名詞解釋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --C:#0E7C7B;--Clt:#E0F4F3;--Cdk:#0A5958;
+  --A:#D4920A;--Alt:#FFF8E1;--R:#C0392B;--Rlt:#FDECEA;--G:#3A9A6E;--Glt:#E6F5EC;
+  --bg:#F3FAF9;--s:#FFFFFF;--s2:#E8F5F4;--b:#B8E0DD;--card:#FFFFFF;
+  --t:#0B2E2D;--t2:#1F4A48;--t3:#4A7472;
+  --font:'Nunito','Noto Sans TC',sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#08201F;--s:#0D2C2B;--s2:#123837;--b:#1F5452;--card:#0D2C2B;
+  --t:#D3F0EE;--t2:#A6D3D0;--t3:#7AAFAB;--Clt:#123837;--Cdk:#7FD6D3;--Alt:#2A2000;--Rlt:#2A1010;--Glt:#10291C;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--font);min-height:100vh}
+.hero{background:linear-gradient(135deg,#0A5958 0%,#0E7C7B 60%,#2FA6A0 100%);padding:34px 40px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-sub{font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;color:#fff;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chips a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.chips a.on{background:#fff;color:#0A5958}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.wrap>*{min-width:0}
+.src{background:var(--s);border:1.5px dashed var(--b);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:11.5px;color:var(--t2);line-height:1.7}
+.src h3{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:6px}
+.src span{display:inline-block;background:var(--s2);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0}
+.src em{font-style:normal;color:var(--t3)}
+.sdiv{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.sdiv-label{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1px;white-space:nowrap}
+.sdiv-line{flex:1;height:1.5px;background:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1.5px solid var(--b);border-left:4px solid var(--C);min-width:0}
+.ctop{padding:9px 10px 7px;background:var(--Clt)}
+.ctop .en{font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--Cdk);opacity:.85;overflow-wrap:anywhere}
+.ctop .zh{font-size:14.5px;font-weight:900;color:var(--Cdk);line-height:1.25;margin:2px 0}
+.ctop .abbr{display:inline-block;background:var(--C);color:#fff;font-size:8.5px;font-weight:800;padding:1px 7px;border-radius:10px;margin-top:2px}
+.cdef{padding:7px 10px;font-size:11.5px;line-height:1.6;border-top:1px dashed var(--b);flex:1;color:var(--t2)}
+.cscene{margin:0 10px 6px;background:var(--s2);border-radius:7px;padding:5px 8px;font-size:11px;color:var(--t2)}
+.cscene b{font-size:9px;font-weight:800;letter-spacing:.8px;display:block;margin-bottom:2px;color:var(--C)}
+.cexam{margin:0 10px 10px;border-radius:7px;padding:5px 8px;font-size:11px;color:var(--t2);border:1.5px solid var(--A);background:var(--Alt)}
+.cexam b{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--A);display:block;margin-bottom:2px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding:26px 20px 20px}.hero-title{font-size:24px}.wrap{padding:22px 14px 80px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sub">資策會 AI 人機協作架構師・層面 3・名詞解釋</div>
+  <div class="hero-title">人機協作設計 — 20 個核心名詞</div>
+  <div class="hero-desc">每張卡片包含定義、應用場景與考試提示。</div>
+  <div class="hero-badge">配分 30%　｜　Human-AI Collaboration Design</div>
+  <div class="chips"><a href="s4-ch3-notes.html">重點筆記</a><a href="s4-ch3-terms.html" class=on>名詞解釋</a><a href="s4-ch3-cases.html">案例分析</a><a href="../slides/ipas-slides/s4-ch3.html">▶ 動畫簡報</a><a href="ai-hca-architect.html">考試總覽</a></div>
+</div>
+
+<div class="wrap">
+<div class="sdiv"><div class="sdiv-label">3.1 人機角色配置與協作模式</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">Types of Automation</div><div class="zh">自動化四種類型</div></div><div class="cdef">資訊取得、資訊分析、決策選擇、行動執行（Parasuraman 等，2000）。</div><div class="cscene"><b>🔍 應用場景</b>巡檢系統的感測、分析、維修決策、派工分別設定自動化程度。</div><div class="cexam"><b>⚡ 考試提示</b>同一流程的不同階段可採不同自動化程度。</div></div>
+<div class="card"><div class="ctop"><div class="en">Level of Automation</div><div class="zh">自動化層級</div><div class=abbr>LOA</div></div><div class="cdef">從完全人工到完全自動的連續光譜，常見為 Sheridan 的 10 級。</div><div class="cscene"><b>🔍 應用場景</b>系統提供選項由人選擇，屬中間層級。</div><div class="cexam"><b>⚡ 考試提示</b>主要評估準則是對人的影響：負荷、情境覺察、自滿、技能退化。</div></div>
+<div class="card"><div class="ctop"><div class="en">Situation Awareness</div><div class="zh">情境覺察</div><div class=abbr>SA</div></div><div class="cdef">對環境中正在發生什麼、代表什麼、接下來會怎樣的理解。</div><div class="cscene"><b>🔍 應用場景</b>自動駕駛接管前，駕駛是否知道路況。</div><div class="cexam"><b>⚡ 考試提示</b>自動化程度太高會降低情境覺察，接手時反應變慢。</div></div>
+<div class="card"><div class="ctop"><div class="en">Complacency</div><div class="zh">自動化自滿</div></div><div class="cdef">因信任自動化而降低監控，未察覺其錯誤。</div><div class="cscene"><b>🔍 應用場景</b>連續幾個月沒出錯後，值班人員不再看警示。</div><div class="cexam"><b>⚡ 考試提示</b>與自動化偏誤相關；可靠度越高越容易發生。</div></div>
+<div class="card"><div class="ctop"><div class="en">Skill Degradation</div><div class="zh">技能退化</div></div><div class="cdef">長期由自動化執行，人的手動技能與判斷能力下降。</div><div class="cscene"><b>🔍 應用場景</b>習慣 AI 排程後，主管不會手動排班。</div><div class="cexam"><b>⚡ 考試提示</b>需要保留練習與手動執行的機會。</div></div>
+<div class="card"><div class="ctop"><div class="en">Two-dimensional HCAI</div><div class="zh">HCAI 二維框架</div><div class=abbr>HCAI</div></div><div class="cdef">把自動化程度與人類控制程度視為兩個獨立維度（Shneiderman）。</div><div class="cscene"><b>🔍 應用場景</b>數位相機：高度自動對焦，同時讓使用者決定構圖。</div><div class="cexam"><b>⚡ 考試提示</b>目標是高自動化且高人類控制，不是二選一。</div></div>
+<div class="card"><div class="ctop"><div class="en">Complementary View</div><div class="zh">互補觀</div></div><div class="cdef">把機器人與 AI 視為增強人力，而非取代人力（Tsai 等，2025）。</div><div class="cscene"><b>🔍 應用場景</b>人與協作機器人在同一產線分工。</div><div class="cexam"><b>⚡ 考試提示</b>互補整合較能形成難以模仿的競爭優勢。</div></div>
+</div>
+<div class="sdiv"><div class="sdiv-label">3.2 人機工作交接、人工介入與異常處理</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">Human Oversight</div><div class="zh">人類監督</div></div><div class="cdef">EU AI Act 第 14 條：高風險 AI 必須設計成能讓自然人有效監督。</div><div class="cscene"><b>🔍 應用場景</b>招聘 AI 須讓 HR 理解限制、能覆寫結果。</div><div class="cexam"><b>⚡ 考試提示</b>五項能力：理解與監控、察覺自動化偏誤、正確解讀、決定不採用或覆寫、介入或停止。</div></div>
+<div class="card"><div class="ctop"><div class="en">Stop Button / Safe State</div><div class="zh">停止鈕與安全狀態</div></div><div class="cdef">讓人能中斷系統運作，使其進入安全狀態的機制。</div><div class="cscene"><b>🔍 應用場景</b>產線 AI 異常時一鍵停機。</div><div class="cexam"><b>⚡ 考試提示</b>屬於第 14 條第 4 項 (e) 的要求。</div></div>
+<div class="card"><div class="ctop"><div class="en">Two-person Verification</div><div class="zh">雙人驗證</div></div><div class="cdef">特定生物辨識系統的識別結果，須由兩名具能力與授權的人分別確認才可據以行動。</div><div class="cscene"><b>🔍 應用場景</b>遠距生物辨識比對結果的確認。</div><div class="cexam"><b>⚡ 考試提示</b>EU AI Act 第 14 條第 5 項；執法與邊境等用途有例外。</div></div>
+<div class="card"><div class="ctop"><div class="en">Exception Routing</div><div class="zh">異常分流</div></div><div class="cdef">依異常原因（缺資料、低信心、超權限、設備故障）設計不同的處置路徑。</div><div class="cscene"><b>🔍 應用場景</b>攝影機故障通知維修，而不是丟進人工複核佇列。</div><div class="cexam"><b>⚡ 考試提示</b>全部轉人工會淹沒真正需要專家判斷的案件。</div></div>
+<div class="card"><div class="ctop"><div class="en">Override</div><div class="zh">覆寫</div></div><div class="cdef">人推翻或改變 AI 的輸出或建議。</div><div class="cscene"><b>🔍 應用場景</b>現場人員把 AI 判定「不需重包」改為重包。</div><div class="cexam"><b>⚡ 考試提示</b>反覆一致的覆寫可能是 AI 標準失配的訊號（Glaser 等，2026）。</div></div>
+</div>
+<div class="sdiv"><div class="sdiv-label">3.3 人類決策權、適當信任與責任歸屬</div><div class="sdiv-line"></div></div><div class="grid">
+<div class="card"><div class="ctop"><div class="en">Appropriate Trust</div><div class="zh">適當信任</div></div><div class="cdef">信任程度與 AI 在特定情境的實際能力相符（Lee 與 See，2004）。</div><div class="cscene"><b>🔍 應用場景</b>在 AI 已知較弱的情境提醒使用者重點檢查。</div><div class="cexam"><b>⚡ 考試提示</b>太信任導致誤用，太不信任導致棄用。</div></div>
+<div class="card"><div class="ctop"><div class="en">Trust Calibration</div><div class="zh">信任校準</div></div><div class="cdef">使用者的信任與系統實際可信度之間的對應程度。</div><div class="cscene"><b>🔍 應用場景</b>顯示信心分數與已知弱點情境。</div><div class="cexam"><b>⚡ 考試提示</b>Lee 與 See 另提出解析度與特定性兩個面向。</div></div>
+<div class="card"><div class="ctop"><div class="en">Misuse vs Disuse</div><div class="zh">誤用與棄用</div></div><div class="cdef">誤用：過度依賴而照單全收；棄用：不信任而不使用。</div><div class="cscene"><b>🔍 應用場景</b>照抄 AI 草稿 vs 完全不開工具。</div><div class="cexam"><b>⚡ 考試提示</b>兩者都是信任沒有校準。</div></div>
+<div class="card"><div class="ctop"><div class="en">Control–Accountability Alignment</div><div class="zh">控制與問責對齊</div></div><div class="cdef">要負責的人必須擁有理解與影響系統的能力（Grote 等，2026）。</div><div class="cscene"><b>🔍 應用場景</b>臨床主任要能看到並調整 AI 排序權重。</div><div class="cexam"><b>⚡ 考試提示</b>有責無權→壓力與避險；有權無責→自利與風險轉嫁。</div></div>
+<div class="card"><div class="ctop"><div class="en">Problem of Many Hands</div><div class="zh">多手問題</div></div><div class="cdef">許多參與者共同影響結果，導致難以確定由誰負責。</div><div class="cscene"><b>🔍 應用場景</b>資料供應商、模型開發者、雲端服務、使用單位都參與。</div><div class="cexam"><b>⚡ 考試提示</b>AI 開發與使用的相互依賴加劇多手問題。</div></div>
+<div class="card"><div class="ctop"><div class="en">Operating Envelope</div><div class="zh">運作包絡</div></div><div class="cdef">為高自主系統預先界定允許運作的條件範圍，超出就停止或轉人工。</div><div class="cscene"><b>🔍 應用場景</b>自動駕駛只在特定道路與天候下啟用。</div><div class="cexam"><b>⚡ 考試提示</b>高自主系統的控制機制之一，搭配監控與紅隊測試。</div></div>
+<div class="card"><div class="ctop"><div class="en">Guidelines for Human-AI Interaction</div><div class="zh">人機互動 18 準則</div></div><div class="cdef">Amershi 等（2019）依「一開始、互動中、出錯時、長期使用」整理的 18 條設計準則。</div><div class="cscene"><b>🔍 應用場景</b>檢查 AI 功能是否讓使用者容易修正錯誤。</div><div class="cexam"><b>⚡ 考試提示</b>出錯時：容易叫出、容易忽略、容易修正、說明原因。</div></div>
+<div class="card"><div class="ctop"><div class="en">Ex-post AI Advice</div><div class="zh">事後提供 AI 建議</div></div><div class="cdef">先讓人依原始資訊形成判斷，再呈現 AI 建議（Yin 等，2025）。</div><div class="cscene"><b>🔍 應用場景</b>盜刷調查先由專員判斷，再看 AI 結論。</div><div class="cexam"><b>⚡ 考試提示</b>可降低錨定，改善判斷品質與校準（樣題第 10 題）。</div></div>
+</div>
+<div class="src"><h3>📚 資料來源與閱讀範圍</h3><span>Parasuraman 等（2000） <em>（摘要與公開版本）</em></span><span>Wickens 等（2022） <em>（教科書，依公開簡介）</em></span><span>Stelmaszak 等（2026） <em>（摘要與作者說明）</em></span><span>Tsai 等（2025） <em>（摘要與新聞稿）</em></span><span>EU AI Act 第 14 條 <em>（全文）</em></span><span>Amershi 等（2019） <em>（摘要與官方說明）</em></span><span>Grote 等（2026） <em>（作者存檔全文）</em></span><span>Lee 與 See（2004） <em>（摘要與公開版本）</em></span><span>Shneiderman（2022） <em>（作者公開論文）</em></span><div style="margin-top:6px">標示「僅摘要」或「依公開簡介」的資料，內容依摘要與公開說明整理，未讀到全文細節；數字以原始文獻為準。</div></div>
+</div>
+<a href="./" class="ipas-back" aria-label="回到目錄">☰ 目錄</a><style>.ipas-back{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:700 13px/1 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:#1F3A5F;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ipas-back:hover{background:#2C5282}.ipas-back:focus-visible{outline:3px solid #F6AD55;outline-offset:2px}</style>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資策會 層面5｜組織變革與採用 案例分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --C:#0E7C7B;--Clt:#E0F4F3;--Cdk:#0A5958;
+  --A:#D4920A;--Alt:#FFF8E1;--R:#C0392B;--Rlt:#FDECEA;--G:#3A9A6E;--Glt:#E6F5EC;
+  --bg:#F3FAF9;--s:#FFFFFF;--s2:#E8F5F4;--b:#B8E0DD;--card:#FFFFFF;
+  --t:#0B2E2D;--t2:#1F4A48;--t3:#4A7472;
+  --font:'Nunito','Noto Sans TC',sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#08201F;--s:#0D2C2B;--s2:#123837;--b:#1F5452;--card:#0D2C2B;
+  --t:#D3F0EE;--t2:#A6D3D0;--t3:#7AAFAB;--Clt:#123837;--Cdk:#7FD6D3;--Alt:#2A2000;--Rlt:#2A1010;--Glt:#10291C;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:var(--font);min-height:100vh}
+.hero{background:linear-gradient(135deg,#0A5958 0%,#0E7C7B 60%,#2FA6A0 100%);padding:34px 40px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-sub{font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-desc{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:720px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;color:#fff;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chips a{font-size:12px;font-weight:800;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.chips a.on{background:#fff;color:#0A5958}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 80px}
+.wrap>*{min-width:0}
+.src{background:var(--s);border:1.5px dashed var(--b);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:11.5px;color:var(--t2);line-height:1.7}
+.src h3{font-size:11px;font-weight:800;color:var(--C);letter-spacing:1.5px;margin-bottom:6px}
+.src span{display:inline-block;background:var(--s2);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0}
+.src em{font-style:normal;color:var(--t3)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.toc a{font-size:12px;font-weight:800;color:var(--Cdk);background:var(--Clt);border-radius:999px;padding:5px 12px;text-decoration:none}
+.case{background:var(--s);border:1.5px solid var(--b);border-radius:14px;margin-bottom:22px;overflow:hidden;scroll-margin-top:10px}
+.case-head{background:var(--Clt);padding:14px 18px;border-bottom:2px solid var(--C)}
+.case-no{font-size:10.5px;font-weight:800;color:var(--C);letter-spacing:1px}
+.case-title{font-size:18px;font-weight:900;color:var(--Cdk);margin:3px 0 6px;line-height:1.3}
+.badge{display:inline-block;font-size:10px;font-weight:800;border-radius:10px;padding:2px 8px;margin-right:6px;background:var(--C);color:#fff}
+.badge.alt{background:transparent;color:var(--t3);border:1px solid var(--b)}
+.case-body{padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.blk{min-width:0}
+.blk h4{font-size:11.5px;font-weight:800;color:var(--C);letter-spacing:1px;margin-bottom:6px}
+.blk p,.blk li{font-size:12.5px;color:var(--t2);line-height:1.65}
+.blk ul{padding-left:18px}
+.full{grid-column:1/-1}
+.q{background:var(--s2);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;color:var(--t)}
+.trap{background:var(--Rlt);border-left:4px solid var(--R);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--t2);line-height:1.6}
+.trap b{color:var(--R)}
+.chk{border:2px solid var(--A);background:var(--Alt);border-radius:12px;padding:14px}
+.chk .stem{font-size:13px;font-weight:800;color:var(--t);margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:12.5px;color:var(--t);background:var(--s);border:1.5px solid var(--b);border-radius:9px;padding:8px 12px;margin-bottom:7px;cursor:pointer;line-height:1.5}
+.opt:hover{border-color:var(--C)}
+.opt.ok{background:var(--Glt);border-color:var(--G)}
+.opt.no{background:var(--Rlt);border-color:var(--R)}
+.exp{display:none;font-size:12.5px;color:var(--t2);line-height:1.6;margin-top:4px}
+.exp.show{display:block}
+.score{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;font-size:12.5px;font-weight:800;color:var(--Cdk)}
+@media(max-width:760px){.case-body{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{padding:26px 20px 20px}.hero-title{font-size:24px}.wrap{padding:22px 14px 80px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sub">資策會 AI 人機協作架構師・層面 5・案例分析</div>
+  <div class="hero-title">組織變革與採用 — 4 個案例</div>
+  <div class="hero-desc">每個案例依「背景 → 問題 → 分析 → 建議做法 → 常見誤答」整理，最後附一題小測驗。</div>
+  <div class="hero-badge">配分 15%　｜　Organizational Change &amp; Adoption</div>
+  <div class="chips"><a href="s4-ch5-notes.html">重點筆記</a><a href="s4-ch5-terms.html">名詞解釋</a><a href="s4-ch5-cases.html" class=on>案例分析</a><a href="../slides/ipas-slides/s4-ch5.html">▶ 動畫簡報</a><a href="ai-hca-architect.html">考試總覽</a></div>
+</div>
+
+<div class="wrap"><div class="score" id="score"></div><div class="toc"><a href="#c1">案例 1</a><a href="#c2">案例 2</a><a href="#c3">案例 3</a><a href="#c4">案例 4</a></div>
+<div class="case" id="c1"><div class="case-head"><div class="case-no">案例 1</div><div class="case-title">都說好用，為什麼沒人用？</div><span class="badge">情境改編</span><span class="badge alt">Venkatesh 等（2003）UTAUT</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>公司導入 AI 會議記錄工具，問卷顯示 85% 員工認為「有用」，但三個月後實際使用率只有 20%。訪談發現：沒有安裝權限、會議室麥克風不相容、也沒有時間學。</p></div>
+<div class="blk full"><div class="q">❓ 問題出在哪個構面？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>績效期望高（覺得有用），使用意圖不是問題。</li><li>權限、設備相容、學習時間都屬於促進條件。</li><li>在 UTAUT 中，促進條件直接影響實際使用。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>開放權限並更新會議室設備。</li><li>提供 15 分鐘的實作教學與現場支援。</li><li>追蹤使用率是否在改善促進條件後上升。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「加強宣導 AI 的好處」——大家已經覺得有用，問題不在績效期望。</div></div>
+<div class="blk full"><div class="chk" data-a="3"><div class="stem">小測驗：UTAUT 中，哪個構面直接影響實際使用行為？</div><button class="opt">A. 績效期望</button><button class="opt">B. 努力期望</button><button class="opt">C. 社會影響</button><button class="opt">D. 促進條件</button><div class="exp"><b>解析：</b>正解是 D。前三者影響使用意圖；促進條件直接影響使用。</div></div></div>
+</div></div>
+<div class="case" id="c2"><div class="case-head"><div class="case-no">案例 2</div><div class="case-title">一句「我信它」帶動整個團隊</div><span class="badge">文獻實證</span><span class="badge alt">Duan 等（2025）</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>研究讓參與者組成三人的人機團隊，觀察其中一位具可信度的成員表達對 AI 的信任或不信任時，其他成員的反應。</p></div>
+<div class="blk full"><div class="q">❓ 推廣 AI 時可以如何運用這個發現？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>信任與不信任都會在團隊中擴散。</li><li>具可信度的人擴散效果較明顯。</li><li>反過來，受尊敬的人公開質疑也可能讓整個團隊放棄使用。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>邀請可信任的關鍵使用者先試用並分享真實經驗。</li><li>他們的疑慮要認真處理，因為也會擴散。</li><li>分享時誠實說明 AI 的限制，避免過度信任。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「找最會講的人當代言人」——關鍵是可信度，不是口才。</div></div>
+<div class="blk full"><div class="chk" data-a="2"><div class="stem">小測驗：Duan 等發現，哪種人帶動信任擴散的效果較強？</div><button class="opt">A. 職位最低的人</button><button class="opt">B. 最年輕的成員</button><button class="opt">C. 具可信度的成員</button><button class="opt">D. 不使用 AI 的人</button><div class="exp"><b>解析：</b>正解是 C。可信度高的人表達的信任或不信任較容易擴散。</div></div></div>
+</div></div>
+<div class="case" id="c3"><div class="case-head"><div class="case-no">案例 3</div><div class="case-title">同樣的機器人，不同的競爭優勢</div><span class="badge">文獻實證</span><span class="badge alt">Tsai 等（2025）</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>兩家工廠導入相同的協作機器人。A 廠以裁員降低成本為目標；B 廠讓員工與機器人分工，培養員工處理例外與改善流程。</p></div>
+<div class="blk full"><div class="q">❓ 哪一種做法較可能形成長期競爭優勢？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>A 廠是替代觀：機器人人人買得到，成本優勢容易被複製。</li><li>B 廠是互補觀：人機整合累積出獨特的人力資本資源。</li><li>這種資源與組織情境綁在一起，較難被模仿。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>導入目標同時寫入人力資本發展，而不只是成本。</li><li>設計人機分工與學習機制，累積協作經驗。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「機器人越多、人越少，競爭力越強」——技術本身容易被複製。</div></div>
+<div class="blk full"><div class="chk" data-a="1"><div class="stem">小測驗：依 Tsai 等的觀點，難以模仿的競爭優勢較可能來自？</div><button class="opt">A. 以機器人取代人力</button><button class="opt">B. 人與機器人互補整合所形成的人力資本資源</button><button class="opt">C. 購買更多機器人</button><button class="opt">D. 降低薪資成本</button><div class="exp"><b>解析：</b>正解是 B。互補整合促成新的人力資本資源。</div></div></div>
+</div></div>
+<div class="case" id="c4"><div class="case-head"><div class="case-no">案例 4</div><div class="case-title">新人只會按 AI 的建議</div><span class="badge">情境改編</span><span class="badge alt">Lindebaum 等（2026）</span></div>
+<div class="case-body">
+<div class="blk full"><h4>📋 背景</h4><p>保險理賠部門導入 AI 判斷後兩年，主管發現新人遇到 AI 沒處理過的特殊案件時，完全不知道如何判斷，資深員工則逐漸退休。</p></div>
+<div class="blk full"><div class="q">❓ 組織失去了什麼？怎麼補救？</div></div>
+<div class="blk"><h4>🔍 分析</h4><ul><li>新人沒有機會累積在情境中判斷的經驗，實踐智慧沒有形成。</li><li>這是去技能化：日常判斷都交給 AI。</li><li>資深員工退休後，組織的判斷能力出現斷層。</li></ul></div>
+<div class="blk"><h4>✅ 建議做法</h4><ul><li>讓新人定期先獨立判斷，再對照 AI 結果與資深回饋。</li><li>把特殊案件做成教學案例，保存資深經驗。</li><li>在角色設計中保留需要人判斷的工作。</li></ul></div>
+<div class="blk full"><div class="trap"><b>⚠ 常見誤答：</b>「AI 判斷得比新人好，新人不需要學」——遇到 AI 不會處理的案件時就沒有人能接手。</div></div>
+<div class="blk full"><div class="chk" data-a="2"><div class="stem">小測驗：Lindebaum 等所說的 phronesis 最接近？</div><button class="opt">A. 程式設計能力</button><button class="opt">B. 技術操作能力</button><button class="opt">C. 在具體情境中做出合宜判斷的能力</button><button class="opt">D. 資料分析能力</button><div class="exp"><b>解析：</b>正解是 C。實踐智慧是情境中的判斷力。</div></div></div>
+</div></div>
+<div class="src" style="margin-top:0"><h3>📝 案例類型說明</h3>「文獻實證」案例的數據出自所列研究；「情境改編」「法規應用」案例是依文獻觀念改寫的教學情境，公司與數字為示意。</div>
+<div class="src"><h3>📚 資料來源與閱讀範圍</h3><span>Venkatesh 等（2003） <em>（摘要與公開版本）</em></span><span>Kotter（1996／2012） <em>（專書，依公開簡介）</em></span><span>Cummings 與 Worley <em>（教科書，依公開簡介）</em></span><span>Duan 等（2025） <em>（僅摘要）</em></span><span>Tsai 等（2025） <em>（摘要與新聞稿）</em></span><span>Burton、Obel 與 Håkonsson <em>（教科書，依公開簡介）</em></span><span>Lindebaum 等（2026） <em>（僅摘要）</em></span><div style="margin-top:6px">標示「僅摘要」或「依公開簡介」的資料，內容依摘要與公開說明整理，未讀到全文細節；數字以原始文獻為準。</div></div>
+</div>
+<script>
+(function(){let done=0,ok=0;const tot=document.querySelectorAll('.chk').length,sc=document.getElementById('score');
+function upd(){sc.textContent='小測驗：已作答 '+done+' / '+tot+'　答對 '+ok}upd();
+document.querySelectorAll('.chk').forEach(c=>{const a=+c.dataset.a;c.querySelectorAll('.opt').forEach((b,i)=>b.addEventListener('click',()=>{if(c.dataset.d)return;c.dataset.d=1;done++;if(i===a)ok++;
+c.querySelectorAll('.opt').forEach((x,j)=>{if(j===a)x.classList.add('ok');else if(j===i)x.classList.add('no')});c.querySelector('.exp').classList.add('show');upd()}))})})();
+</script>
+<a href="./" class="ipas-back" aria-label="回到目錄">☰ 目錄</a><style>.ipas-back{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:700 13px/1 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:#1F3A5F;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ipas-back:hover{background:#2C5282}.ipas-back:focus-visible{outline:3px solid #F6AD55;outline-offset:2px}</style>
+</body>
+</html>
